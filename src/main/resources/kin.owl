@@ -81,7 +81,6 @@ AnnotationAssertion(rdfs:label <http://purl.org/ga4gh/kin.owl#KIN_001> "isRelati
 AnnotationAssertion(<http://www.w3.org/2004/02/skos/core#definition> <http://purl.org/ga4gh/kin.owl#KIN_001> "A relation that indicates that a person is connected to another biologically or through a socio-legal relationship."@en)
 SubObjectPropertyOf(<http://purl.org/ga4gh/kin.owl#KIN_001> owl:topObjectProperty)
 SymmetricObjectProperty(<http://purl.org/ga4gh/kin.owl#KIN_001>)
-TransitiveObjectProperty(<http://purl.org/ga4gh/kin.owl#KIN_001>)
 ObjectPropertyDomain(<http://purl.org/ga4gh/kin.owl#KIN_001> <http://purl.org/ga4gh/kin.owl#KIN_998>)
 ObjectPropertyRange(<http://purl.org/ga4gh/kin.owl#KIN_001> <http://purl.org/ga4gh/kin.owl#KIN_998>)
 
@@ -115,7 +114,7 @@ AnnotationAssertion(<http://www.w3.org/2004/02/skos/core#definition> <http://pur
 SubObjectPropertyOf(<http://purl.org/ga4gh/kin.owl#KIN_005> <http://purl.org/ga4gh/kin.owl#KIN_001>)
 InverseObjectProperties(<http://purl.org/ga4gh/kin.owl#KIN_005> <http://purl.org/ga4gh/kin.owl#KIN_039>)
 InverseFunctionalObjectProperty(<http://purl.org/ga4gh/kin.owl#KIN_005>)
-ObjectPropertyRange(<http://purl.org/ga4gh/kin.owl#KIN_005> <http://purl.org/ga4gh/kin.owl#KIN_993>)
+ObjectPropertyDomain(<http://purl.org/ga4gh/kin.owl#KIN_005> <http://purl.org/ga4gh/kin.owl#KIN_993>)
 
 # Object Property: <http://purl.org/ga4gh/kin.owl#KIN_006> (isSurrogateOvumDonorOf)
 
@@ -139,23 +138,21 @@ AnnotationAssertion(rdfs:label <http://purl.org/ga4gh/kin.owl#KIN_008> "isFullsi
 AnnotationAssertion(<http://www.w3.org/2004/02/skos/core#definition> <http://purl.org/ga4gh/kin.owl#KIN_008> "A relation between two people that have both biological parents in common."@en)
 SubObjectPropertyOf(<http://purl.org/ga4gh/kin.owl#KIN_008> <http://purl.org/ga4gh/kin.owl#KIN_007>)
 SymmetricObjectProperty(<http://purl.org/ga4gh/kin.owl#KIN_008>)
-TransitiveObjectProperty(<http://purl.org/ga4gh/kin.owl#KIN_008>)
 
 # Object Property: <http://purl.org/ga4gh/kin.owl#KIN_009> (isMultipleBirthSiblingOf)
 
 AnnotationAssertion(rdfs:label <http://purl.org/ga4gh/kin.owl#KIN_009> "isMultipleBirthSiblingOf"@en)
 AnnotationAssertion(<http://www.w3.org/2004/02/skos/core#definition> <http://purl.org/ga4gh/kin.owl#KIN_009> "A relation between two people born at the same birth."@en)
-SubObjectPropertyOf(<http://purl.org/ga4gh/kin.owl#KIN_009> <http://purl.org/ga4gh/kin.owl#KIN_008>)
+SubObjectPropertyOf(<http://purl.org/ga4gh/kin.owl#KIN_009> <http://purl.org/ga4gh/kin.owl#KIN_007>)
 SymmetricObjectProperty(<http://purl.org/ga4gh/kin.owl#KIN_009>)
-TransitiveObjectProperty(<http://purl.org/ga4gh/kin.owl#KIN_009>)
 
 # Object Property: <http://purl.org/ga4gh/kin.owl#KIN_010> (isMonozygoticMultipleBirthSiblingOf)
 
 AnnotationAssertion(rdfs:label <http://purl.org/ga4gh/kin.owl#KIN_010> "isMonozygoticMultipleBirthSiblingOf"@en)
 AnnotationAssertion(<http://www.w3.org/2004/02/skos/core#definition> <http://purl.org/ga4gh/kin.owl#KIN_010> "A relation between two people born at the same birth from a single fertilised ovum that splits."@en)
+SubObjectPropertyOf(<http://purl.org/ga4gh/kin.owl#KIN_010> <http://purl.org/ga4gh/kin.owl#KIN_008>)
 SubObjectPropertyOf(<http://purl.org/ga4gh/kin.owl#KIN_010> <http://purl.org/ga4gh/kin.owl#KIN_009>)
 SymmetricObjectProperty(<http://purl.org/ga4gh/kin.owl#KIN_010>)
-TransitiveObjectProperty(<http://purl.org/ga4gh/kin.owl#KIN_010>)
 
 # Object Property: <http://purl.org/ga4gh/kin.owl#KIN_011> (isPolyzygoticMultipleBirthSiblingOf)
 
@@ -163,7 +160,6 @@ AnnotationAssertion(rdfs:label <http://purl.org/ga4gh/kin.owl#KIN_011> "isPolyzy
 AnnotationAssertion(<http://www.w3.org/2004/02/skos/core#definition> <http://purl.org/ga4gh/kin.owl#KIN_011> "A relation between two people born at the same birth from fertilisation of more than two ovums discharged in a single ovarian cycle."@en)
 SubObjectPropertyOf(<http://purl.org/ga4gh/kin.owl#KIN_011> <http://purl.org/ga4gh/kin.owl#KIN_009>)
 SymmetricObjectProperty(<http://purl.org/ga4gh/kin.owl#KIN_011>)
-TransitiveObjectProperty(<http://purl.org/ga4gh/kin.owl#KIN_011>)
 
 # Object Property: <http://purl.org/ga4gh/kin.owl#KIN_012> (isHalfSiblingOf)
 
@@ -303,6 +299,7 @@ SymmetricObjectProperty(<http://purl.org/ga4gh/kin.owl#KIN_030>)
 AnnotationAssertion(rdfs:label <http://purl.org/ga4gh/kin.owl#KIN_031> "hasSex"@en)
 AnnotationAssertion(<http://www.w3.org/2004/02/skos/core#definition> <http://purl.org/ga4gh/kin.owl#KIN_031> "A relation used to indicate the sex of a person."@en)
 FunctionalObjectProperty(<http://purl.org/ga4gh/kin.owl#KIN_031>)
+ObjectPropertyRange(<http://purl.org/ga4gh/kin.owl#KIN_031> <http://purl.org/ga4gh/kin.owl#KIN_997>)
 
 # Object Property: <http://purl.org/ga4gh/kin.owl#KIN_032> (isBiologicalChildOf)
 
@@ -471,7 +468,6 @@ SubClassOf(<http://purl.org/ga4gh/kin.owl#KIN_996> <http://purl.org/ga4gh/kin.ow
 
 AnnotationAssertion(rdfs:label <http://purl.org/ga4gh/kin.owl#KIN_997> "Sex")
 AnnotationAssertion(<http://www.w3.org/2004/02/skos/core#definition> <http://purl.org/ga4gh/kin.owl#KIN_997> "Represents the sex of a person."@en)
-EquivalentClasses(<http://purl.org/ga4gh/kin.owl#KIN_997> ObjectUnionOf(<http://purl.org/ga4gh/kin.owl#KIN_995> <http://purl.org/ga4gh/kin.owl#KIN_996>))
 DisjointClasses(<http://purl.org/ga4gh/kin.owl#KIN_997> <http://purl.org/ga4gh/kin.owl#KIN_998>)
 
 # Class: <http://purl.org/ga4gh/kin.owl#KIN_998> (Person)
@@ -487,4 +483,5 @@ SubObjectPropertyOf(ObjectPropertyChain(<http://purl.org/ga4gh/kin.owl#KIN_017> 
 SubObjectPropertyOf(ObjectPropertyChain(<http://purl.org/ga4gh/kin.owl#KIN_032> <http://purl.org/ga4gh/kin.owl#KIN_007> <http://purl.org/ga4gh/kin.owl#KIN_003>) <http://purl.org/ga4gh/kin.owl#KIN_014>)
 SubObjectPropertyOf(ObjectPropertyChain(ObjectInverseOf(<http://purl.org/ga4gh/kin.owl#KIN_027>) <http://purl.org/ga4gh/kin.owl#KIN_007> <http://purl.org/ga4gh/kin.owl#KIN_003>) <http://purl.org/ga4gh/kin.owl#KIN_015>)
 SubObjectPropertyOf(ObjectPropertyChain(ObjectInverseOf(<http://purl.org/ga4gh/kin.owl#KIN_028>) <http://purl.org/ga4gh/kin.owl#KIN_007> <http://purl.org/ga4gh/kin.owl#KIN_003>) <http://purl.org/ga4gh/kin.owl#KIN_016>)
+SubObjectPropertyOf(ObjectPropertyChain(<http://purl.org/ga4gh/kin.owl#KIN_007> <http://purl.org/ga4gh/kin.owl#KIN_003>) <http://purl.org/ga4gh/kin.owl#KIN_013>)
 )
