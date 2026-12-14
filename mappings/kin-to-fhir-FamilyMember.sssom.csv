@@ -3,7 +3,7 @@ KIN:032,isBiologicalChildOf,skos:closeMatch,CHILD,child
 KIN:009,isMultipleBirthSiblingOf,skos:closeMatch,TWIN,twin
 KIN:010,isMonozygoticMultipleBirthSiblingOf,skos:exactMatch,ITWIN,identical twin
 KIN:011,isPolyzygoticMultipleBirthSiblingOf,skos:exactMatch,FTWIN,fraternal twin
-KIN:008,isFullsiblingOf,skos:closeMatch,NSIB,natural sibling
+KIN:008,isFullSiblingOf,skos:closeMatch,NSIB,natural sibling
 KIN:012,isHalfSiblingOf,skos:exactMatch,HSIB,half-sibling
 KIN:007,isBiologicalSiblingOf,skos:closeMatch,SIB,sibling
 KIN:025,isStepSiblingOf,skos:exactMatch,STPSIB,step sibling
