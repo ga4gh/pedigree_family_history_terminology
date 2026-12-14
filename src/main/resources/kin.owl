@@ -501,7 +501,7 @@ SymmetricObjectProperty(<http://purl.org/ga4gh/kin.owl#KIN_025>)
 
 AnnotationAssertion(rdfs:label <http://purl.org/ga4gh/kin.owl#KIN_056> "isMaternalStepSiblingOf"@en)
 AnnotationAssertion(oboInOwl:inSubset <http://purl.org/ga4gh/kin.owl#KIN_056> <http://purl.org/ga4gh/kin.owl#pedigree_social_legal_relationship>)
-AnnotationAssertion(<http://www.w3.org/2004/02/skos/core#definition> <http://purl.org/ga4gh/kin.owl#KIN_056> "A relation between children born of two different families who have been joined by marriage, defacto or otherwise. One is a biological child and the other is a step child of the same woman."@en)
+AnnotationAssertion(<http://www.w3.org/2004/02/skos/core#definition> <http://purl.org/ga4gh/kin.owl#KIN_056> "A relation between two step-siblings who are linked through the same person: that person is the mother of one of them and the step-mother of the other. The relation is symmetric: it holds for the pair, whichever of the two is that person's own child."@en)
 SubObjectPropertyOf(<http://purl.org/ga4gh/kin.owl#KIN_056> <http://purl.org/ga4gh/kin.owl#KIN_025>)
 SymmetricObjectProperty(<http://purl.org/ga4gh/kin.owl#KIN_056>)
 
@@ -509,7 +509,7 @@ SymmetricObjectProperty(<http://purl.org/ga4gh/kin.owl#KIN_056>)
 
 AnnotationAssertion(rdfs:label <http://purl.org/ga4gh/kin.owl#KIN_057> "isPaternalStepSiblingOf"@en)
 AnnotationAssertion(oboInOwl:inSubset <http://purl.org/ga4gh/kin.owl#KIN_057> <http://purl.org/ga4gh/kin.owl#pedigree_social_legal_relationship>)
-AnnotationAssertion(<http://www.w3.org/2004/02/skos/core#definition> <http://purl.org/ga4gh/kin.owl#KIN_057> "A relation between children born of two different families who have been joined by marriage, defacto or otherwise. One is a biological child and the other is a step child of the same man."@en)
+AnnotationAssertion(<http://www.w3.org/2004/02/skos/core#definition> <http://purl.org/ga4gh/kin.owl#KIN_057> "A relation between two step-siblings who are linked through the same person: that person is the father of one of them and the step-father of the other. The relation is symmetric: it holds for the pair, whichever of the two is that person's own child."@en)
 SubObjectPropertyOf(<http://purl.org/ga4gh/kin.owl#KIN_057> <http://purl.org/ga4gh/kin.owl#KIN_025>)
 SymmetricObjectProperty(<http://purl.org/ga4gh/kin.owl#KIN_057>)
 

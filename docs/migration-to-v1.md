@@ -67,7 +67,7 @@ Deprecated identifiers stay in the ontology, marked `owl:deprecated`, and are ne
 | `KIN_029` | isMitochondrialDonorOf | Was directly under `KIN_001`; now under `KIN_002`. The restriction of the subject to `Woman` is removed |
 | `KIN_032` | isBiologicalChildOf | Now the inverse of `KIN_200`, defined on egg or sperm |
 | `KIN_038` | isOvumDonorOf | Was under `KIN_003`; now directly under `KIN_002`. The restriction of the subject to `Woman` is removed |
-| `KIN_056`, `KIN_057` | Maternal and paternal step sibling terms | Now symmetric |
+| `KIN_056`, `KIN_057` | Maternal and paternal step sibling terms | Now symmetric. The definitions are reworded to match: two step-siblings linked through one person, who is the mother (`KIN_056`) or father (`KIN_057`) of one and the step-parent of the other. They no longer say "the same woman" or "the same man", and no longer require the child to be a biological child |
 
 The classes `KIN_993` (Woman) and `KIN_994` (Man) are no longer defined through `KIN_031` (hasSex). Every sex-based domain or range restriction is removed; besides the terms above, that affects `KIN_005` and `KIN_006`.
 
