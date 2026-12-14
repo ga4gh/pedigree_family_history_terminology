@@ -7,8 +7,11 @@ import org.semanticweb.owlapi.profiles.OWLProfileReport;
 import org.semanticweb.owlapi.profiles.OWLProfileViolation;
 import org.semanticweb.owlapi.reasoner.*;
 
+import java.util.ArrayList;
 import java.util.HashSet;
+import java.util.List;
 import java.util.Set;
+import java.util.stream.Collectors;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -131,6 +134,117 @@ class OntologyTest extends AbstractOntologyTest {
 			fail();
 		} finally {
 			// Always dispose of reasoner
+			reasoner.dispose();
+		}
+	}
+
+	/**
+	 * Returns the active (non-deprecated) KIN object properties.
+	 */
+	private List<OWLObjectProperty> getActiveObjectProperties() {
+		return fhOntology.objectPropertiesInSignature()
+			.filter(op -> op.getIRI().toString().startsWith(FH_IRI.toString()))
+			.filter(op -> fhOntology.annotationAssertionAxioms(op.getIRI())
+				.noneMatch(OWLAnnotationAssertionAxiom::isDeprecatedIRIAssertion))
+			.sorted()
+			.collect(Collectors.toList());
+	}
+
+	/**
+	 * Returns true if the property carries an rdfs:comment that starts with "No inverse".
+	 */
+	private boolean hasNoInverseNote(OWLObjectProperty op) {
+		return fhOntology.annotationAssertionAxioms(op.getIRI())
+			.filter(ax -> ax.getProperty().isComment())
+			.map(ax -> ax.getValue().asLiteral())
+			.anyMatch(lit -> lit.isPresent() && lit.get().getLiteral().startsWith("No inverse"));
+	}
+
+	/**
+	 * Creates a HermiT reasoner over the ontology in its current state. The entailment tests below use HermiT because
+	 * JFact does not return every entailed relation for properties that take part in property chains (for example, it
+	 * does not derive the parent term KIN_207 from an asserted KIN_208).
+	 */
+	private OWLReasoner createHermitReasoner() {
+		return new org.semanticweb.HermiT.ReasonerFactory().createReasoner(fhOntology);
+	}
+
+	/**
+	 * Returns true if the reasoner entails the relation subject -> property -> object.
+	 */
+	private boolean isEntailed(OWLReasoner r, String propertyId, OWLNamedIndividual subject, OWLNamedIndividual object) {
+		return r.isEntailed(dataFactory.getOWLObjectPropertyAssertionAxiom(getNamedObjectProperty(propertyId), subject,
+			object));
+	}
+
+	/**
+	 * Creates the named individuals, declares each a Person and all of them pairwise different, and returns them in
+	 * the order given.
+	 */
+	private OWLNamedIndividual[] addPeople(Set<OWLAxiom> axioms, String... ids) {
+		OWLClass person = getNamedClass("KIN_998");
+		OWLNamedIndividual[] people = new OWLNamedIndividual[ids.length];
+		for (int i = 0; i < ids.length; i++) {
+			people[i] = getNamedIndividual(ids[i]);
+			axioms.add(dataFactory.getOWLClassAssertionAxiom(person, people[i]));
+		}
+		if (people.length > 1) {
+			axioms.add(dataFactory.getOWLDifferentIndividualsAxiom(people));
+		}
+		return people;
+	}
+
+	/**
+	 * Adds the relation subject -> property -> object to the set of axioms.
+	 */
+	private void relate(Set<OWLAxiom> axioms, String propertyId, OWLNamedIndividual subject, OWLNamedIndividual object) {
+		axioms.add(dataFactory.getOWLObjectPropertyAssertionAxiom(getNamedObjectProperty(propertyId), subject, object));
+	}
+
+	/**
+	 * Every active object property must be exactly one of: declared symmetric, paired with a declared inverse, or
+	 * documented as having no inverse (an rdfs:comment that starts with "No inverse").
+	 */
+	@Test
+	public void testEveryActivePropertyDeclaresItsDirection() {
+		List<String> failures = new ArrayList<>();
+		for (OWLObjectProperty op : getActiveObjectProperties()) {
+			boolean symmetric = fhOntology.symmetricObjectPropertyAxioms(op).findAny().isPresent();
+			boolean inverse = fhOntology.inverseObjectPropertyAxioms(op).findAny().isPresent();
+			boolean noInverse = hasNoInverseNote(op);
+			int count = (symmetric ? 1 : 0) + (inverse ? 1 : 0) + (noInverse ? 1 : 0);
+			if (count != 1) {
+				failures.add(op.getIRI().getFragment() + " symmetric=" + symmetric + " inverse=" + inverse
+					+ " noInverseNote=" + noInverse);
+			}
+		}
+		assertTrue(failures.isEmpty(), "Properties that are not exactly one of symmetric, inverse-paired or "
+			+ "documented as having no inverse: " + failures);
+	}
+
+	/**
+	 * The lineage-specific cousin terms are not symmetric: A's maternal cousin can be B's paternal cousin. Asserting
+	 * A -> maternal cousin -> B must not entail B -> maternal cousin -> A, while the symmetric parent term
+	 * (biological cousin) must hold in both directions.
+	 */
+	@Test
+	public void testMaternalCousinIsNotSymmetric() {
+		Set<OWLAxiom> axioms = new HashSet<>();
+		OWLNamedIndividual[] p = addPeople(axioms, "A", "B");
+		OWLNamedIndividual a = p[0], b = p[1];
+
+		// KIN_205 = isBiologicalMaternalCousinOf, KIN_204 = isBiologicalCousinOf
+		relate(axioms, "KIN_205", a, b);
+		manager.addAxioms(fhOntology, axioms.stream());
+
+		OWLReasoner hermit = createHermitReasoner();
+		try {
+			assertTrue(hermit.isConsistent());
+			assertFalse(isEntailed(hermit, "KIN_205", b, a));
+			assertTrue(isEntailed(hermit, "KIN_204", a, b));
+			assertTrue(isEntailed(hermit, "KIN_204", b, a));
+		} finally {
+			hermit.dispose();
 			reasoner.dispose();
 		}
 	}

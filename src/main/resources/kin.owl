@@ -139,6 +139,7 @@ DisjointObjectProperties(<http://purl.org/ga4gh/kin.owl#KIN_200> <http://purl.or
 
 AnnotationAssertion(rdfs:label <http://purl.org/ga4gh/kin.owl#KIN_027> "isBiologicalMotherOf"@en)
 AnnotationAssertion(<http://www.w3.org/2004/02/skos/core#definition> <http://purl.org/ga4gh/kin.owl#KIN_027> "A relation that indicates that a person is the biological mother (egg and gestational carrier) of another person."@en)
+AnnotationAssertion(rdfs:comment <http://purl.org/ga4gh/kin.owl#KIN_027> "No inverse: the child-to-parent direction is stated with KIN_032 (isBiologicalChildOf), which does not distinguish the parent's role."@en)
 SubObjectPropertyOf(<http://purl.org/ga4gh/kin.owl#KIN_027> <http://purl.org/ga4gh/kin.owl#KIN_200>)
 InverseFunctionalObjectProperty(<http://purl.org/ga4gh/kin.owl#KIN_027>)
 
@@ -146,6 +147,7 @@ InverseFunctionalObjectProperty(<http://purl.org/ga4gh/kin.owl#KIN_027>)
 
 AnnotationAssertion(rdfs:label <http://purl.org/ga4gh/kin.owl#KIN_028> "isBiologicalFatherOf"@en)
 AnnotationAssertion(<http://www.w3.org/2004/02/skos/core#definition> <http://purl.org/ga4gh/kin.owl#KIN_028> "A relation that indicates that a person is the biological father (sperm) of another person."@en)
+AnnotationAssertion(rdfs:comment <http://purl.org/ga4gh/kin.owl#KIN_028> "No inverse: the child-to-parent direction is stated with KIN_032 (isBiologicalChildOf), which does not distinguish the parent's role."@en)
 SubObjectPropertyOf(<http://purl.org/ga4gh/kin.owl#KIN_028> <http://purl.org/ga4gh/kin.owl#KIN_200>)
 InverseFunctionalObjectProperty(<http://purl.org/ga4gh/kin.owl#KIN_028>)
 
@@ -159,18 +161,21 @@ SubObjectPropertyOf(<http://purl.org/ga4gh/kin.owl#KIN_032> <http://purl.org/ga4
 
 AnnotationAssertion(rdfs:label <http://purl.org/ga4gh/kin.owl#KIN_004> "isSpermDonorOf"@en)
 AnnotationAssertion(<http://www.w3.org/2004/02/skos/core#definition> <http://purl.org/ga4gh/kin.owl#KIN_004> "A relation between a person who donated their sperm and the child."@en)
+AnnotationAssertion(rdfs:comment <http://purl.org/ga4gh/kin.owl#KIN_004> "No inverse: the relation is stated from the donor to the child only, so that it has a single representation."@en)
 SubObjectPropertyOf(<http://purl.org/ga4gh/kin.owl#KIN_004> <http://purl.org/ga4gh/kin.owl#KIN_002>)
 
 # Object Property: KIN_038 (isOvumDonorOf)
 
 AnnotationAssertion(rdfs:label <http://purl.org/ga4gh/kin.owl#KIN_038> "isOvumDonorOf"@en)
 AnnotationAssertion(<http://www.w3.org/2004/02/skos/core#definition> <http://purl.org/ga4gh/kin.owl#KIN_038> "A relation between a person who donated an egg to another to help them conceive and the child."@en)
+AnnotationAssertion(rdfs:comment <http://purl.org/ga4gh/kin.owl#KIN_038> "No inverse: the relation is stated from the donor to the child only, so that it has a single representation."@en)
 SubObjectPropertyOf(<http://purl.org/ga4gh/kin.owl#KIN_038> <http://purl.org/ga4gh/kin.owl#KIN_002>)
 
 # Object Property: KIN_029 (isMitochondrialDonorOf)
 
 AnnotationAssertion(rdfs:label <http://purl.org/ga4gh/kin.owl#KIN_029> "isMitochondrialDonorOf"@en)
 AnnotationAssertion(<http://www.w3.org/2004/02/skos/core#definition> <http://purl.org/ga4gh/kin.owl#KIN_029> "A relation between a person that has donated mitochondria and a child. Mitochondrial donation involves removing the nuclear DNA from a person's ovum containing faulty mitochondria and inserting it into a healthy donor ovum, which has had its nuclear DNA removed."@en)
+AnnotationAssertion(rdfs:comment <http://purl.org/ga4gh/kin.owl#KIN_029> "No inverse: the relation is stated from the donor to the child only, so that it has a single representation."@en)
 SubObjectPropertyOf(<http://purl.org/ga4gh/kin.owl#KIN_029> <http://purl.org/ga4gh/kin.owl#KIN_002>)
 InverseFunctionalObjectProperty(<http://purl.org/ga4gh/kin.owl#KIN_029>)
 
@@ -178,6 +183,7 @@ InverseFunctionalObjectProperty(<http://purl.org/ga4gh/kin.owl#KIN_029>)
 
 AnnotationAssertion(rdfs:label <http://purl.org/ga4gh/kin.owl#KIN_005> "isGestationalCarrierOf"@en)
 AnnotationAssertion(<http://www.w3.org/2004/02/skos/core#definition> <http://purl.org/ga4gh/kin.owl#KIN_005> "A relation between the person who carried a fertilised egg in their womb and gave birth to a child on behalf of another, and the child."@en)
+AnnotationAssertion(rdfs:comment <http://purl.org/ga4gh/kin.owl#KIN_005> "No inverse: the relation is stated from the gestational carrier to the child only, so that it has a single representation. The former inverse, KIN_039 (hasGestationalCarrier), is deprecated."@en)
 SubObjectPropertyOf(<http://purl.org/ga4gh/kin.owl#KIN_005> <http://purl.org/ga4gh/kin.owl#KIN_002>)
 InverseFunctionalObjectProperty(<http://purl.org/ga4gh/kin.owl#KIN_005>)
 
@@ -185,6 +191,7 @@ InverseFunctionalObjectProperty(<http://purl.org/ga4gh/kin.owl#KIN_005>)
 
 AnnotationAssertion(rdfs:label <http://purl.org/ga4gh/kin.owl#KIN_006> "isSurrogateOvumDonorOf"@en)
 AnnotationAssertion(<http://www.w3.org/2004/02/skos/core#definition> <http://purl.org/ga4gh/kin.owl#KIN_006> "A relation between a person who carried their own fertilised egg in their womb and gave birth to a child on behalf of another, and the child."@en)
+AnnotationAssertion(rdfs:comment <http://purl.org/ga4gh/kin.owl#KIN_006> "No inverse: the relation is stated from the donor to the child only, so that it has a single representation."@en)
 SubObjectPropertyOf(<http://purl.org/ga4gh/kin.owl#KIN_006> <http://purl.org/ga4gh/kin.owl#KIN_002>)
 InverseFunctionalObjectProperty(<http://purl.org/ga4gh/kin.owl#KIN_006>)
 
@@ -265,12 +272,14 @@ SubObjectPropertyOf(<http://purl.org/ga4gh/kin.owl#KIN_215> <http://purl.org/ga4
 
 AnnotationAssertion(rdfs:label <http://purl.org/ga4gh/kin.owl#KIN_202> "isBiologicalMaternalParentalSiblingOf"@en)
 AnnotationAssertion(<http://www.w3.org/2004/02/skos/core#definition> <http://purl.org/ga4gh/kin.owl#KIN_202> "A relation that indicates that a person is the biological sibling of a biological mother (egg) of another person (e.g. Biological Maternal Aunt or Uncle)."@en)
+AnnotationAssertion(rdfs:comment <http://purl.org/ga4gh/kin.owl#KIN_202> "No inverse: KIN does not define a maternal or paternal form of the reverse direction. State the reverse with KIN_215 (isBiologicalNiblingOf), the inverse of the parent term KIN_201."@en)
 SubObjectPropertyOf(<http://purl.org/ga4gh/kin.owl#KIN_202> <http://purl.org/ga4gh/kin.owl#KIN_201>)
 
 # Object Property: KIN_203 (isBiologicalPaternalParentalSiblingOf)
 
 AnnotationAssertion(rdfs:label <http://purl.org/ga4gh/kin.owl#KIN_203> "isBiologicalPaternalParentalSiblingOf"@en)
 AnnotationAssertion(<http://www.w3.org/2004/02/skos/core#definition> <http://purl.org/ga4gh/kin.owl#KIN_203> "A relation that indicates that a person is the biological sibling of a biological father (sperm) of another person (e.g. Biological Paternal Aunt or Uncle)."@en)
+AnnotationAssertion(rdfs:comment <http://purl.org/ga4gh/kin.owl#KIN_203> "No inverse: KIN does not define a maternal or paternal form of the reverse direction. State the reverse with KIN_215 (isBiologicalNiblingOf), the inverse of the parent term KIN_201."@en)
 SubObjectPropertyOf(<http://purl.org/ga4gh/kin.owl#KIN_203> <http://purl.org/ga4gh/kin.owl#KIN_201>)
 
 # Object Property: KIN_204 (isBiologicalCousinOf)
@@ -284,15 +293,15 @@ SymmetricObjectProperty(<http://purl.org/ga4gh/kin.owl#KIN_204>)
 
 AnnotationAssertion(rdfs:label <http://purl.org/ga4gh/kin.owl#KIN_205> "isBiologicalMaternalCousinOf"@en)
 AnnotationAssertion(<http://www.w3.org/2004/02/skos/core#definition> <http://purl.org/ga4gh/kin.owl#KIN_205> "A relation between a person and a child of that person's biological mother's (egg) sibling."@en)
+AnnotationAssertion(rdfs:comment <http://purl.org/ga4gh/kin.owl#KIN_205> "No inverse, and not symmetric: maternal and paternal describe the lineage of the first person only, so the same two people can be maternal cousins in one direction and paternal cousins in the other. Use the symmetric parent term KIN_204 (isBiologicalCousinOf) when the lineage is not needed."@en)
 SubObjectPropertyOf(<http://purl.org/ga4gh/kin.owl#KIN_205> <http://purl.org/ga4gh/kin.owl#KIN_204>)
-SymmetricObjectProperty(<http://purl.org/ga4gh/kin.owl#KIN_205>)
 
 # Object Property: KIN_206 (isBiologicalPaternalCousinOf)
 
 AnnotationAssertion(rdfs:label <http://purl.org/ga4gh/kin.owl#KIN_206> "isBiologicalPaternalCousinOf"@en)
 AnnotationAssertion(<http://www.w3.org/2004/02/skos/core#definition> <http://purl.org/ga4gh/kin.owl#KIN_206> "A relation between a person and a child of that person's biological father's (sperm) sibling."@en)
+AnnotationAssertion(rdfs:comment <http://purl.org/ga4gh/kin.owl#KIN_206> "No inverse, and not symmetric: maternal and paternal describe the lineage of the first person only, so the same two people can be maternal cousins in one direction and paternal cousins in the other. Use the symmetric parent term KIN_204 (isBiologicalCousinOf) when the lineage is not needed."@en)
 SubObjectPropertyOf(<http://purl.org/ga4gh/kin.owl#KIN_206> <http://purl.org/ga4gh/kin.owl#KIN_204>)
-SymmetricObjectProperty(<http://purl.org/ga4gh/kin.owl#KIN_206>)
 
 # Object Property: KIN_207 (isBiologicalGrandparentOf)
 
@@ -305,12 +314,14 @@ InverseObjectProperties(<http://purl.org/ga4gh/kin.owl#KIN_207> <http://purl.org
 
 AnnotationAssertion(rdfs:label <http://purl.org/ga4gh/kin.owl#KIN_208> "isBiologicalMaternalGrandparentOf"@en)
 AnnotationAssertion(<http://www.w3.org/2004/02/skos/core#definition> <http://purl.org/ga4gh/kin.owl#KIN_208> "A relation between a person and a biological child of that person's biological daughter (egg)."@en)
+AnnotationAssertion(rdfs:comment <http://purl.org/ga4gh/kin.owl#KIN_208> "No inverse: KIN does not define a maternal or paternal form of the reverse direction. State the reverse with KIN_036 (isBiologicalGrandchildOf), the inverse of the parent term KIN_207."@en)
 SubObjectPropertyOf(<http://purl.org/ga4gh/kin.owl#KIN_208> <http://purl.org/ga4gh/kin.owl#KIN_207>)
 
 # Object Property: KIN_209 (isBiologicalPaternalGrandparentOf)
 
 AnnotationAssertion(rdfs:label <http://purl.org/ga4gh/kin.owl#KIN_209> "isBiologicalPaternalGrandparentOf"@en)
 AnnotationAssertion(<http://www.w3.org/2004/02/skos/core#definition> <http://purl.org/ga4gh/kin.owl#KIN_209> "A relation between a person and a biological child of that person's biological son (sperm)."@en)
+AnnotationAssertion(rdfs:comment <http://purl.org/ga4gh/kin.owl#KIN_209> "No inverse: KIN does not define a maternal or paternal form of the reverse direction. State the reverse with KIN_036 (isBiologicalGrandchildOf), the inverse of the parent term KIN_207."@en)
 SubObjectPropertyOf(<http://purl.org/ga4gh/kin.owl#KIN_209> <http://purl.org/ga4gh/kin.owl#KIN_207>)
 
 # Object Property: KIN_036 (isBiologicalGrandchildOf)  [relabeled from isGrandchildOf]
@@ -331,12 +342,14 @@ InverseObjectProperties(<http://purl.org/ga4gh/kin.owl#KIN_210> <http://purl.org
 
 AnnotationAssertion(rdfs:label <http://purl.org/ga4gh/kin.owl#KIN_211> "isBiologicalMaternalGreatGrandparentOf"@en)
 AnnotationAssertion(<http://www.w3.org/2004/02/skos/core#definition> <http://purl.org/ga4gh/kin.owl#KIN_211> "A relation between a person and a biological mother (egg) of that person's biological grandparent."@en)
+AnnotationAssertion(rdfs:comment <http://purl.org/ga4gh/kin.owl#KIN_211> "No inverse: KIN does not define a maternal or paternal form of the reverse direction. State the reverse with KIN_047 (isBiologicalGreatGrandchildOf), the inverse of the parent term KIN_210."@en)
 SubObjectPropertyOf(<http://purl.org/ga4gh/kin.owl#KIN_211> <http://purl.org/ga4gh/kin.owl#KIN_210>)
 
 # Object Property: KIN_212 (isBiologicalPaternalGreatGrandparentOf)
 
 AnnotationAssertion(rdfs:label <http://purl.org/ga4gh/kin.owl#KIN_212> "isBiologicalPaternalGreatGrandparentOf"@en)
 AnnotationAssertion(<http://www.w3.org/2004/02/skos/core#definition> <http://purl.org/ga4gh/kin.owl#KIN_212> "A relation between a person and a biological father (sperm) of that person's biological grandparent."@en)
+AnnotationAssertion(rdfs:comment <http://purl.org/ga4gh/kin.owl#KIN_212> "No inverse: KIN does not define a maternal or paternal form of the reverse direction. State the reverse with KIN_047 (isBiologicalGreatGrandchildOf), the inverse of the parent term KIN_210."@en)
 SubObjectPropertyOf(<http://purl.org/ga4gh/kin.owl#KIN_212> <http://purl.org/ga4gh/kin.owl#KIN_210>)
 
 # Object Property: KIN_047 (isBiologicalGreatGrandchildOf)  [relabeled from isGreatGrandchildOf]
@@ -357,6 +370,7 @@ SymmetricObjectProperty(<http://purl.org/ga4gh/kin.owl#KIN_019>)
 
 AnnotationAssertion(rdfs:label <http://purl.org/ga4gh/kin.owl#KIN_020> "isParentFigureOf"@en)
 AnnotationAssertion(<http://www.w3.org/2004/02/skos/core#definition> <http://purl.org/ga4gh/kin.owl#KIN_020> "A relation between a person who is regarded as having all or some of the characteristics of a parent and the child."@en)
+AnnotationAssertion(rdfs:comment <http://purl.org/ga4gh/kin.owl#KIN_020> "No inverse: the reverse direction is stated with a specific term (KIN_219 isAdoptedChildOf, KIN_220 isFosterChildOf, KIN_221 isStepChildOf) or with the symmetric term KIN_019 (isSocialLegalRelativeOf)."@en)
 SubObjectPropertyOf(<http://purl.org/ga4gh/kin.owl#KIN_020> <http://purl.org/ga4gh/kin.owl#KIN_019>)
 
 # Object Property: KIN_021 (isFosterParentOf)
@@ -403,6 +417,7 @@ SubObjectPropertyOf(<http://purl.org/ga4gh/kin.owl#KIN_221> <http://purl.org/ga4
 AnnotationAssertion(rdfs:label <http://purl.org/ga4gh/kin.owl#KIN_024> "isSiblingFigureOf"@en)
 AnnotationAssertion(<http://www.w3.org/2004/02/skos/core#definition> <http://purl.org/ga4gh/kin.owl#KIN_024> "A relation between two people that has all or some of the characteristics of a sibling relationship."@en)
 SubObjectPropertyOf(<http://purl.org/ga4gh/kin.owl#KIN_024> <http://purl.org/ga4gh/kin.owl#KIN_019>)
+SymmetricObjectProperty(<http://purl.org/ga4gh/kin.owl#KIN_024>)
 
 # Object Property: KIN_025 (isStepSiblingOf)
 
@@ -416,12 +431,14 @@ SymmetricObjectProperty(<http://purl.org/ga4gh/kin.owl#KIN_025>)
 AnnotationAssertion(rdfs:label <http://purl.org/ga4gh/kin.owl#KIN_056> "isMaternalStepSiblingOf"@en)
 AnnotationAssertion(<http://www.w3.org/2004/02/skos/core#definition> <http://purl.org/ga4gh/kin.owl#KIN_056> "A relation between children born of two different families who have been joined by marriage, defacto or otherwise. One is a biological child and the other is a step child of the same woman."@en)
 SubObjectPropertyOf(<http://purl.org/ga4gh/kin.owl#KIN_056> <http://purl.org/ga4gh/kin.owl#KIN_025>)
+SymmetricObjectProperty(<http://purl.org/ga4gh/kin.owl#KIN_056>)
 
 # Object Property: KIN_057 (isPaternalStepSiblingOf)
 
 AnnotationAssertion(rdfs:label <http://purl.org/ga4gh/kin.owl#KIN_057> "isPaternalStepSiblingOf"@en)
 AnnotationAssertion(<http://www.w3.org/2004/02/skos/core#definition> <http://purl.org/ga4gh/kin.owl#KIN_057> "A relation between children born of two different families who have been joined by marriage, defacto or otherwise. One is a biological child and the other is a step child of the same man."@en)
 SubObjectPropertyOf(<http://purl.org/ga4gh/kin.owl#KIN_057> <http://purl.org/ga4gh/kin.owl#KIN_025>)
+SymmetricObjectProperty(<http://purl.org/ga4gh/kin.owl#KIN_057>)
 
 # Object Property: KIN_026 (isPartnerOf)
 
@@ -449,12 +466,14 @@ InverseObjectProperties(<http://purl.org/ga4gh/kin.owl#KIN_013> <http://purl.org
 
 AnnotationAssertion(rdfs:label <http://purl.org/ga4gh/kin.owl#KIN_213> "isSocialLegalMaternalParentalSiblingOf"@en)
 AnnotationAssertion(<http://www.w3.org/2004/02/skos/core#definition> <http://purl.org/ga4gh/kin.owl#KIN_213> "A relation that indicates that a person is the socio-legal sibling of a socio-legal mother of another person (e.g. Socio-Legal Maternal Aunt or Uncle)."@en)
+AnnotationAssertion(rdfs:comment <http://purl.org/ga4gh/kin.owl#KIN_213> "No inverse: KIN does not define a maternal or paternal form of the reverse direction. State the reverse with KIN_216 (isSocialLegalNiblingOf), the inverse of the parent term KIN_013."@en)
 SubObjectPropertyOf(<http://purl.org/ga4gh/kin.owl#KIN_213> <http://purl.org/ga4gh/kin.owl#KIN_013>)
 
 # Object Property: KIN_214 (isSocialLegalPaternalParentalSiblingOf)
 
 AnnotationAssertion(rdfs:label <http://purl.org/ga4gh/kin.owl#KIN_214> "isSocialLegalPaternalParentalSiblingOf"@en)
 AnnotationAssertion(<http://www.w3.org/2004/02/skos/core#definition> <http://purl.org/ga4gh/kin.owl#KIN_214> "A relation that indicates that a person is the socio-legal sibling of a socio-legal father of another person (e.g. Socio-Legal Paternal Aunt or Uncle)."@en)
+AnnotationAssertion(rdfs:comment <http://purl.org/ga4gh/kin.owl#KIN_214> "No inverse: KIN does not define a maternal or paternal form of the reverse direction. State the reverse with KIN_216 (isSocialLegalNiblingOf), the inverse of the parent term KIN_013."@en)
 SubObjectPropertyOf(<http://purl.org/ga4gh/kin.owl#KIN_214> <http://purl.org/ga4gh/kin.owl#KIN_013>)
 
 # Object Property: KIN_216 (isSocialLegalNiblingOf)  [inverse of KIN_013]
@@ -476,16 +495,16 @@ SymmetricObjectProperty(<http://purl.org/ga4gh/kin.owl#KIN_014>)
 AnnotationAssertion(rdfs:label <http://purl.org/ga4gh/kin.owl#KIN_015> "isSocialLegalMaternalCousinOf"@en)
 AnnotationAssertion(<http://www.w3.org/2004/02/skos/core#altLabel> <http://purl.org/ga4gh/kin.owl#KIN_015> "isMaternalCousinOf"@en)
 AnnotationAssertion(<http://www.w3.org/2004/02/skos/core#definition> <http://purl.org/ga4gh/kin.owl#KIN_015> "A relation between a person and a child of that person's mother's sibling."@en)
+AnnotationAssertion(rdfs:comment <http://purl.org/ga4gh/kin.owl#KIN_015> "No inverse, and not symmetric: maternal and paternal describe the lineage of the first person only, so the same two people can be maternal cousins in one direction and paternal cousins in the other. Use the symmetric parent term KIN_014 (isSocialLegalCousinOf) when the lineage is not needed."@en)
 SubObjectPropertyOf(<http://purl.org/ga4gh/kin.owl#KIN_015> <http://purl.org/ga4gh/kin.owl#KIN_014>)
-SymmetricObjectProperty(<http://purl.org/ga4gh/kin.owl#KIN_015>)
 
 # Object Property: KIN_016 (isSocialLegalPaternalCousinOf)  [renamed from isPaternalCousinOf]
 
 AnnotationAssertion(rdfs:label <http://purl.org/ga4gh/kin.owl#KIN_016> "isSocialLegalPaternalCousinOf"@en)
 AnnotationAssertion(<http://www.w3.org/2004/02/skos/core#altLabel> <http://purl.org/ga4gh/kin.owl#KIN_016> "isPaternalCousinOf"@en)
 AnnotationAssertion(<http://www.w3.org/2004/02/skos/core#definition> <http://purl.org/ga4gh/kin.owl#KIN_016> "A relation between a person and a child of that person's father's sibling."@en)
+AnnotationAssertion(rdfs:comment <http://purl.org/ga4gh/kin.owl#KIN_016> "No inverse, and not symmetric: maternal and paternal describe the lineage of the first person only, so the same two people can be maternal cousins in one direction and paternal cousins in the other. Use the symmetric parent term KIN_014 (isSocialLegalCousinOf) when the lineage is not needed."@en)
 SubObjectPropertyOf(<http://purl.org/ga4gh/kin.owl#KIN_016> <http://purl.org/ga4gh/kin.owl#KIN_014>)
-SymmetricObjectProperty(<http://purl.org/ga4gh/kin.owl#KIN_016>)
 
 # Object Property: KIN_017 (isSocialLegalGrandparentOf)  [renamed from isGrandparentOf; moved to social hierarchy]
 
@@ -500,6 +519,7 @@ InverseObjectProperties(<http://purl.org/ga4gh/kin.owl#KIN_017> <http://purl.org
 AnnotationAssertion(rdfs:label <http://purl.org/ga4gh/kin.owl#KIN_052> "isSocialLegalMaternalGrandparentOf"@en)
 AnnotationAssertion(<http://www.w3.org/2004/02/skos/core#altLabel> <http://purl.org/ga4gh/kin.owl#KIN_052> "isMaternalGrandparentOf"@en)
 AnnotationAssertion(<http://www.w3.org/2004/02/skos/core#definition> <http://purl.org/ga4gh/kin.owl#KIN_052> "A relation between a person and a child of that person's daughter."@en)
+AnnotationAssertion(rdfs:comment <http://purl.org/ga4gh/kin.owl#KIN_052> "No inverse: KIN does not define a maternal or paternal form of the reverse direction. State the reverse with KIN_217 (isSocialLegalGrandchildOf), the inverse of the parent term KIN_017."@en)
 SubObjectPropertyOf(<http://purl.org/ga4gh/kin.owl#KIN_052> <http://purl.org/ga4gh/kin.owl#KIN_017>)
 
 # Object Property: KIN_053 (isSocialLegalPaternalGrandparentOf)  [renamed from isPaternalGrandparentOf]
@@ -507,6 +527,7 @@ SubObjectPropertyOf(<http://purl.org/ga4gh/kin.owl#KIN_052> <http://purl.org/ga4
 AnnotationAssertion(rdfs:label <http://purl.org/ga4gh/kin.owl#KIN_053> "isSocialLegalPaternalGrandparentOf"@en)
 AnnotationAssertion(<http://www.w3.org/2004/02/skos/core#altLabel> <http://purl.org/ga4gh/kin.owl#KIN_053> "isPaternalGrandparentOf"@en)
 AnnotationAssertion(<http://www.w3.org/2004/02/skos/core#definition> <http://purl.org/ga4gh/kin.owl#KIN_053> "A relation between a person and a child of that person's son."@en)
+AnnotationAssertion(rdfs:comment <http://purl.org/ga4gh/kin.owl#KIN_053> "No inverse: KIN does not define a maternal or paternal form of the reverse direction. State the reverse with KIN_217 (isSocialLegalGrandchildOf), the inverse of the parent term KIN_017."@en)
 SubObjectPropertyOf(<http://purl.org/ga4gh/kin.owl#KIN_053> <http://purl.org/ga4gh/kin.owl#KIN_017>)
 
 # Object Property: KIN_217 (isSocialLegalGrandchildOf)  [inverse of KIN_017]
