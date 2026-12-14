@@ -29,6 +29,7 @@ Declaration(Class(<http://purl.org/ga4gh/kin.owl#KIN_998>))
 # Active object properties
 Declaration(ObjectProperty(<http://purl.org/ga4gh/kin.owl#KIN_001>))
 Declaration(ObjectProperty(<http://purl.org/ga4gh/kin.owl#KIN_002>))
+Declaration(ObjectProperty(<http://purl.org/ga4gh/kin.owl#KIN_003>))
 Declaration(ObjectProperty(<http://purl.org/ga4gh/kin.owl#KIN_004>))
 Declaration(ObjectProperty(<http://purl.org/ga4gh/kin.owl#KIN_005>))
 Declaration(ObjectProperty(<http://purl.org/ga4gh/kin.owl#KIN_006>))
@@ -68,7 +69,6 @@ Declaration(ObjectProperty(<http://purl.org/ga4gh/kin.owl#KIN_056>))
 Declaration(ObjectProperty(<http://purl.org/ga4gh/kin.owl#KIN_057>))
 
 # New v1 biological hierarchy terms
-Declaration(ObjectProperty(<http://purl.org/ga4gh/kin.owl#KIN_200>))
 Declaration(ObjectProperty(<http://purl.org/ga4gh/kin.owl#KIN_201>))
 Declaration(ObjectProperty(<http://purl.org/ga4gh/kin.owl#KIN_202>))
 Declaration(ObjectProperty(<http://purl.org/ga4gh/kin.owl#KIN_203>))
@@ -98,7 +98,6 @@ Declaration(ObjectProperty(<http://purl.org/ga4gh/kin.owl#KIN_224>))
 Declaration(ObjectProperty(<http://purl.org/ga4gh/kin.owl#KIN_225>))
 
 # Deprecated properties (retained for backwards compatibility)
-Declaration(ObjectProperty(<http://purl.org/ga4gh/kin.owl#KIN_003>))
 Declaration(ObjectProperty(<http://purl.org/ga4gh/kin.owl#KIN_030>))
 Declaration(ObjectProperty(<http://purl.org/ga4gh/kin.owl#KIN_031>))
 Declaration(ObjectProperty(<http://purl.org/ga4gh/kin.owl#KIN_039>))
@@ -155,20 +154,20 @@ AnnotationAssertion(<http://www.w3.org/2004/02/skos/core#definition> <http://pur
 SubObjectPropertyOf(<http://purl.org/ga4gh/kin.owl#KIN_002> <http://purl.org/ga4gh/kin.owl#KIN_001>)
 SymmetricObjectProperty(<http://purl.org/ga4gh/kin.owl#KIN_002>)
 
-# Object Property: KIN_200 (isBiologicalParentOf)  [replaces deprecated KIN_003]
+# Object Property: KIN_003 (isBiologicalParentOf)
 
-AnnotationAssertion(rdfs:label <http://purl.org/ga4gh/kin.owl#KIN_200> "isBiologicalParentOf"@en)
-AnnotationAssertion(<http://www.w3.org/2004/02/skos/core#definition> <http://purl.org/ga4gh/kin.owl#KIN_200> "A relation that indicates that a person is the biological parent of another person, having provided the egg or the sperm from which that person was conceived."@en)
-SubObjectPropertyOf(<http://purl.org/ga4gh/kin.owl#KIN_200> <http://purl.org/ga4gh/kin.owl#KIN_002>)
-InverseObjectProperties(<http://purl.org/ga4gh/kin.owl#KIN_200> <http://purl.org/ga4gh/kin.owl#KIN_032>)
-DisjointObjectProperties(<http://purl.org/ga4gh/kin.owl#KIN_200> <http://purl.org/ga4gh/kin.owl#KIN_032>)
+AnnotationAssertion(rdfs:label <http://purl.org/ga4gh/kin.owl#KIN_003> "isBiologicalParentOf"@en)
+AnnotationAssertion(<http://www.w3.org/2004/02/skos/core#definition> <http://purl.org/ga4gh/kin.owl#KIN_003> "A relation that indicates that a person is the biological parent of another person, having provided the egg or the sperm from which that person was conceived."@en)
+SubObjectPropertyOf(<http://purl.org/ga4gh/kin.owl#KIN_003> <http://purl.org/ga4gh/kin.owl#KIN_002>)
+InverseObjectProperties(<http://purl.org/ga4gh/kin.owl#KIN_003> <http://purl.org/ga4gh/kin.owl#KIN_032>)
+DisjointObjectProperties(<http://purl.org/ga4gh/kin.owl#KIN_003> <http://purl.org/ga4gh/kin.owl#KIN_032>)
 
 # Object Property: KIN_224 (isEggParentOf)
 
 AnnotationAssertion(rdfs:label <http://purl.org/ga4gh/kin.owl#KIN_224> "isEggParentOf"@en)
 AnnotationAssertion(<http://www.w3.org/2004/02/skos/core#definition> <http://purl.org/ga4gh/kin.owl#KIN_224> "A relation that indicates that a person provided the egg from which another person was conceived. It says nothing about gestation, intent to parent or social role. Where the egg of a mitochondrial donor was also used, the egg parent is the person who provided the nuclear DNA."@en)
 AnnotationAssertion(rdfs:comment <http://purl.org/ga4gh/kin.owl#KIN_224> "No inverse: the child-to-parent direction is stated with KIN_032 (isBiologicalChildOf), which does not distinguish the parent's role."@en)
-SubObjectPropertyOf(<http://purl.org/ga4gh/kin.owl#KIN_224> <http://purl.org/ga4gh/kin.owl#KIN_200>)
+SubObjectPropertyOf(<http://purl.org/ga4gh/kin.owl#KIN_224> <http://purl.org/ga4gh/kin.owl#KIN_003>)
 InverseFunctionalObjectProperty(<http://purl.org/ga4gh/kin.owl#KIN_224>)
 
 # Object Property: KIN_225 (isSpermParentOf)
@@ -176,7 +175,7 @@ InverseFunctionalObjectProperty(<http://purl.org/ga4gh/kin.owl#KIN_224>)
 AnnotationAssertion(rdfs:label <http://purl.org/ga4gh/kin.owl#KIN_225> "isSpermParentOf"@en)
 AnnotationAssertion(<http://www.w3.org/2004/02/skos/core#definition> <http://purl.org/ga4gh/kin.owl#KIN_225> "A relation that indicates that a person provided the sperm from which another person was conceived. It says nothing about intent to parent or social role."@en)
 AnnotationAssertion(rdfs:comment <http://purl.org/ga4gh/kin.owl#KIN_225> "No inverse: the child-to-parent direction is stated with KIN_032 (isBiologicalChildOf), which does not distinguish the parent's role."@en)
-SubObjectPropertyOf(<http://purl.org/ga4gh/kin.owl#KIN_225> <http://purl.org/ga4gh/kin.owl#KIN_200>)
+SubObjectPropertyOf(<http://purl.org/ga4gh/kin.owl#KIN_225> <http://purl.org/ga4gh/kin.owl#KIN_003>)
 InverseFunctionalObjectProperty(<http://purl.org/ga4gh/kin.owl#KIN_225>)
 
 # Object Property: KIN_027 (isBiologicalMotherOf)
@@ -643,12 +642,6 @@ SubObjectPropertyOf(<http://purl.org/ga4gh/kin.owl#KIN_218> <http://purl.org/ga4
 #   Deprecated Properties
 ############################
 
-# KIN_003 (isBiologicalParentOf) — deprecated; replaced by KIN_200
-
-AnnotationAssertion(owl:deprecated <http://purl.org/ga4gh/kin.owl#KIN_003> "true"^^xsd:boolean)
-AnnotationAssertion(rdfs:label <http://purl.org/ga4gh/kin.owl#KIN_003> "isBiologicalParentOf"@en)
-AnnotationAssertion(<http://www.w3.org/2004/02/skos/core#definition> <http://purl.org/ga4gh/kin.owl#KIN_003> "DEPRECATED. Use KIN_200 (isBiologicalParentOf). A relation that indicates that a person is the biological parent of another person."@en)
-
 # KIN_030 (isConsanguineousPartnerOf) — deprecated; consanguinity moved to Relationship.consanguinity field
 
 AnnotationAssertion(owl:deprecated <http://purl.org/ga4gh/kin.owl#KIN_030> "true"^^xsd:boolean)
@@ -762,21 +755,21 @@ DisjointClasses(<http://purl.org/ga4gh/kin.owl#KIN_997> <http://purl.org/ga4gh/k
 ############################
 
 # Biological grandparent inferred from two biological parent hops
-SubObjectPropertyOf(ObjectPropertyChain(<http://purl.org/ga4gh/kin.owl#KIN_200> <http://purl.org/ga4gh/kin.owl#KIN_200>) <http://purl.org/ga4gh/kin.owl#KIN_207>)
+SubObjectPropertyOf(ObjectPropertyChain(<http://purl.org/ga4gh/kin.owl#KIN_003> <http://purl.org/ga4gh/kin.owl#KIN_003>) <http://purl.org/ga4gh/kin.owl#KIN_207>)
 
 # Biological maternal/paternal grandparent from biological parent + egg parent or sperm parent
-SubObjectPropertyOf(ObjectPropertyChain(<http://purl.org/ga4gh/kin.owl#KIN_200> <http://purl.org/ga4gh/kin.owl#KIN_224>) <http://purl.org/ga4gh/kin.owl#KIN_208>)
-SubObjectPropertyOf(ObjectPropertyChain(<http://purl.org/ga4gh/kin.owl#KIN_200> <http://purl.org/ga4gh/kin.owl#KIN_225>) <http://purl.org/ga4gh/kin.owl#KIN_209>)
+SubObjectPropertyOf(ObjectPropertyChain(<http://purl.org/ga4gh/kin.owl#KIN_003> <http://purl.org/ga4gh/kin.owl#KIN_224>) <http://purl.org/ga4gh/kin.owl#KIN_208>)
+SubObjectPropertyOf(ObjectPropertyChain(<http://purl.org/ga4gh/kin.owl#KIN_003> <http://purl.org/ga4gh/kin.owl#KIN_225>) <http://purl.org/ga4gh/kin.owl#KIN_209>)
 
 # Biological great-grandparent from grandparent + biological parent
-SubObjectPropertyOf(ObjectPropertyChain(<http://purl.org/ga4gh/kin.owl#KIN_207> <http://purl.org/ga4gh/kin.owl#KIN_200>) <http://purl.org/ga4gh/kin.owl#KIN_210>)
+SubObjectPropertyOf(ObjectPropertyChain(<http://purl.org/ga4gh/kin.owl#KIN_207> <http://purl.org/ga4gh/kin.owl#KIN_003>) <http://purl.org/ga4gh/kin.owl#KIN_210>)
 
 # Biological parental sibling from biological sibling + biological parent
-SubObjectPropertyOf(ObjectPropertyChain(<http://purl.org/ga4gh/kin.owl#KIN_007> <http://purl.org/ga4gh/kin.owl#KIN_200>) <http://purl.org/ga4gh/kin.owl#KIN_201>)
+SubObjectPropertyOf(ObjectPropertyChain(<http://purl.org/ga4gh/kin.owl#KIN_007> <http://purl.org/ga4gh/kin.owl#KIN_003>) <http://purl.org/ga4gh/kin.owl#KIN_201>)
 
 # Biological cousin from biological child + biological sibling + biological parent
-SubObjectPropertyOf(ObjectPropertyChain(<http://purl.org/ga4gh/kin.owl#KIN_032> <http://purl.org/ga4gh/kin.owl#KIN_007> <http://purl.org/ga4gh/kin.owl#KIN_200>) <http://purl.org/ga4gh/kin.owl#KIN_204>)
-SubObjectPropertyOf(ObjectPropertyChain(ObjectInverseOf(<http://purl.org/ga4gh/kin.owl#KIN_224>) <http://purl.org/ga4gh/kin.owl#KIN_007> <http://purl.org/ga4gh/kin.owl#KIN_200>) <http://purl.org/ga4gh/kin.owl#KIN_205>)
-SubObjectPropertyOf(ObjectPropertyChain(ObjectInverseOf(<http://purl.org/ga4gh/kin.owl#KIN_225>) <http://purl.org/ga4gh/kin.owl#KIN_007> <http://purl.org/ga4gh/kin.owl#KIN_200>) <http://purl.org/ga4gh/kin.owl#KIN_206>)
+SubObjectPropertyOf(ObjectPropertyChain(<http://purl.org/ga4gh/kin.owl#KIN_032> <http://purl.org/ga4gh/kin.owl#KIN_007> <http://purl.org/ga4gh/kin.owl#KIN_003>) <http://purl.org/ga4gh/kin.owl#KIN_204>)
+SubObjectPropertyOf(ObjectPropertyChain(ObjectInverseOf(<http://purl.org/ga4gh/kin.owl#KIN_224>) <http://purl.org/ga4gh/kin.owl#KIN_007> <http://purl.org/ga4gh/kin.owl#KIN_003>) <http://purl.org/ga4gh/kin.owl#KIN_205>)
+SubObjectPropertyOf(ObjectPropertyChain(ObjectInverseOf(<http://purl.org/ga4gh/kin.owl#KIN_225>) <http://purl.org/ga4gh/kin.owl#KIN_007> <http://purl.org/ga4gh/kin.owl#KIN_003>) <http://purl.org/ga4gh/kin.owl#KIN_206>)
 
 )

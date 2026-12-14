@@ -27,7 +27,6 @@ Deprecated identifiers stay in the ontology, marked `owl:deprecated`, and are ne
 
 | Identifier | Label | Replacement | Note |
 | --- | --- | --- | --- |
-| `KIN_003` | isBiologicalParentOf | `KIN_200` isBiologicalParentOf | Same direction |
 | `KIN_030` | isConsanguineousPartnerOf | `KIN_026` isPartnerOf | Consanguinity is recorded on the Pedigree `Relationship`, not in the term |
 | `KIN_031` | hasSex | None | Sex is recorded on the Pedigree `Individual` |
 | `KIN_039` | hasGestationalCarrier | `KIN_005` isGestationalCarrierOf | **Direction is reversed:** swap subject and object |
@@ -53,6 +52,7 @@ Deprecated identifiers stay in the ontology, marked `owl:deprecated`, and are ne
 | Identifier | Label | Change |
 | --- | --- | --- |
 | `KIN_001` | isRelativeOf | No longer transitive |
+| `KIN_003` | isBiologicalParentOf | Defined as having provided the egg or the sperm from which the other person was conceived. `KIN_224` isEggParentOf and `KIN_225` isSpermParentOf are under it; the donor terms `KIN_004` and `KIN_038` no longer are. Earlier drafts of v1 deprecated `KIN_003` and introduced `KIN_200` with the same label. `KIN_200` was never released: it is withdrawn, and the identifier will not be used again. Data written against a v1 draft replace `KIN_200` with `KIN_003` |
 | `KIN_004` | isSpermDonorOf | Was under `KIN_003` (biological parent); now directly under `KIN_002`. A donor is no longer inferred to be a biological parent. The restriction of the subject to `Man` is removed |
 | `KIN_005` | isGestationalCarrierOf | Was directly under `KIN_001`; now under `KIN_002`. Its inverse `KIN_039` is deprecated. The definition now covers any carrier who did not provide the egg, whether or not the pregnancy was carried on behalf of another |
 | `KIN_006` | isSurrogateOvumDonorOf | Was under `KIN_005` and `KIN_038`; now directly under `KIN_002` |
@@ -65,7 +65,7 @@ Deprecated identifiers stay in the ontology, marked `owl:deprecated`, and are ne
 | `KIN_027` | isBiologicalMotherOf | Was under `KIN_003`; now under `KIN_224` isEggParentOf. The restriction of the subject to `Woman` is removed |
 | `KIN_028` | isBiologicalFatherOf | Was under `KIN_003`; now under `KIN_225` isSpermParentOf. The restriction of the subject to `Man` is removed |
 | `KIN_029` | isMitochondrialDonorOf | Was directly under `KIN_001`; now under `KIN_002`. The restriction of the subject to `Woman` is removed |
-| `KIN_032` | isBiologicalChildOf | Now the inverse of `KIN_200`, defined on egg or sperm |
+| `KIN_032` | isBiologicalChildOf | Still the inverse of `KIN_003`; both are now defined on egg or sperm |
 | `KIN_038` | isOvumDonorOf | Was under `KIN_003`; now directly under `KIN_002`. The restriction of the subject to `Woman` is removed |
 | `KIN_056`, `KIN_057` | Maternal and paternal step sibling terms | Now symmetric. The definitions are reworded to match: two step-siblings linked through one person, who is the mother (`KIN_056`) or father (`KIN_057`) of one and the step-parent of the other. They no longer say "the same woman" or "the same man", and no longer require the child to be a biological child |
 
@@ -75,7 +75,6 @@ The classes `KIN_993` (Woman) and `KIN_994` (Man) are no longer defined through 
 
 | Identifier | Label | Branch |
 | --- | --- | --- |
-| `KIN_200` | isBiologicalParentOf | Biological |
 | `KIN_201` | isBiologicalParentalSiblingOf | Biological |
 | `KIN_202` | isBiologicalMaternalParentalSiblingOf | Biological |
 | `KIN_203` | isBiologicalPaternalParentalSiblingOf | Biological |

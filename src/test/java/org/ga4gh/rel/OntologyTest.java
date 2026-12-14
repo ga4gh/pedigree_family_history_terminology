@@ -83,8 +83,8 @@ class OntologyTest extends AbstractOntologyTest {
 			axioms.add(dataFactory.getOWLClassAssertionAxiom(person, bart));
 			axioms.add(dataFactory.getOWLClassAssertionAxiom(person, homer));
 
-			// KIN_200 = isBiologicalParentOf (replaces deprecated KIN_003)
-			OWLObjectProperty biologicalParent = getNamedObjectProperty("KIN_200");
+			// KIN_003 = isBiologicalParentOf
+			OWLObjectProperty biologicalParent = getNamedObjectProperty("KIN_003");
 			axioms.add(dataFactory.getOWLObjectPropertyAssertionAxiom(biologicalParent, homer, bart));
 
 			OWLObjectProperty biologicalChild = getNamedObjectProperty("KIN_032");
@@ -130,8 +130,8 @@ class OntologyTest extends AbstractOntologyTest {
 			axioms.add(dataFactory.getOWLClassAssertionAxiom(person, homer));
 			axioms.add(dataFactory.getOWLClassAssertionAxiom(person, abe));
 
-			// KIN_200 = isBiologicalParentOf (replaces deprecated KIN_003)
-			OWLObjectProperty biologicalParent = getNamedObjectProperty("KIN_200");
+			// KIN_003 = isBiologicalParentOf
+			OWLObjectProperty biologicalParent = getNamedObjectProperty("KIN_003");
 			axioms.add(dataFactory.getOWLObjectPropertyAssertionAxiom(biologicalParent, homer, bart));
 			axioms.add(dataFactory.getOWLObjectPropertyAssertionAxiom(biologicalParent, abe, homer));
 
@@ -285,7 +285,7 @@ class OntologyTest extends AbstractOntologyTest {
 		OWLNamedIndividual[] p = addPeople(axioms, "Mona", "Marge", "Homer", "Lisa");
 		OWLNamedIndividual mona = p[0], marge = p[1], homer = p[2], lisa = p[3];
 
-		relate(axioms, "KIN_200", mona, marge);
+		relate(axioms, "KIN_003", mona, marge);
 		relate(axioms, "KIN_224", marge, lisa);
 		relate(axioms, "KIN_225", homer, lisa);
 		manager.addAxioms(fhOntology, axioms.stream());
@@ -294,8 +294,8 @@ class OntologyTest extends AbstractOntologyTest {
 		try {
 			assertTrue(hermit.isConsistent());
 			// Egg parent and sperm parent are biological parents; the child relation is the inverse
-			assertTrue(isEntailed(hermit, "KIN_200", marge, lisa));
-			assertTrue(isEntailed(hermit, "KIN_200", homer, lisa));
+			assertTrue(isEntailed(hermit, "KIN_003", marge, lisa));
+			assertTrue(isEntailed(hermit, "KIN_003", homer, lisa));
 			assertTrue(isEntailed(hermit, "KIN_032", lisa, marge));
 			// KIN_208 = isBiologicalMaternalGrandparentOf, KIN_209 = isBiologicalPaternalGrandparentOf
 			assertTrue(isEntailed(hermit, "KIN_208", mona, lisa));
@@ -427,9 +427,9 @@ class OntologyTest extends AbstractOntologyTest {
 		OWLNamedIndividual herb = p[0], homer = p[1], bart = p[2], lisa = p[3], cousin = p[4];
 
 		relate(axioms, "KIN_008", herb, homer);
-		relate(axioms, "KIN_200", homer, bart);
-		relate(axioms, "KIN_200", homer, lisa);
-		relate(axioms, "KIN_200", herb, cousin);
+		relate(axioms, "KIN_003", homer, bart);
+		relate(axioms, "KIN_003", homer, lisa);
+		relate(axioms, "KIN_003", herb, cousin);
 		manager.addAxioms(fhOntology, axioms.stream());
 
 		OWLReasoner hermit = createHermitReasoner();
