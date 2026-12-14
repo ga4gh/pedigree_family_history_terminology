@@ -378,21 +378,21 @@ SubObjectPropertyOf(<http://purl.org/ga4gh/kin.owl#KIN_036> <http://purl.org/ga4
 # Object Property: KIN_210 (isBiologicalGreatGrandparentOf)
 
 AnnotationAssertion(rdfs:label <http://purl.org/ga4gh/kin.owl#KIN_210> "isBiologicalGreatGrandparentOf"@en)
-AnnotationAssertion(<http://www.w3.org/2004/02/skos/core#definition> <http://purl.org/ga4gh/kin.owl#KIN_210> "A relation between a person and a biological parent (egg or sperm) of that person's biological grandparent."@en)
+AnnotationAssertion(<http://www.w3.org/2004/02/skos/core#definition> <http://purl.org/ga4gh/kin.owl#KIN_210> "A relation between a person and a biological child (egg or sperm) of that person's biological grandchild."@en)
 SubObjectPropertyOf(<http://purl.org/ga4gh/kin.owl#KIN_210> <http://purl.org/ga4gh/kin.owl#KIN_002>)
 InverseObjectProperties(<http://purl.org/ga4gh/kin.owl#KIN_210> <http://purl.org/ga4gh/kin.owl#KIN_047>)
 
 # Object Property: KIN_211 (isBiologicalMaternalGreatGrandparentOf)
 
 AnnotationAssertion(rdfs:label <http://purl.org/ga4gh/kin.owl#KIN_211> "isBiologicalMaternalGreatGrandparentOf"@en)
-AnnotationAssertion(<http://www.w3.org/2004/02/skos/core#definition> <http://purl.org/ga4gh/kin.owl#KIN_211> "A relation between a person and a biological mother (egg) of that person's biological grandparent."@en)
+AnnotationAssertion(<http://www.w3.org/2004/02/skos/core#definition> <http://purl.org/ga4gh/kin.owl#KIN_211> "A relation between a person and a biological child of that person's biological granddaughter (egg): the person is a biological grandparent of the other person's biological mother (egg). 'Maternal' names the line of descent and says nothing about the sex of the great-grandparent."@en)
 AnnotationAssertion(rdfs:comment <http://purl.org/ga4gh/kin.owl#KIN_211> "No inverse: KIN does not define a maternal or paternal form of the reverse direction. State the reverse with KIN_047 (isBiologicalGreatGrandchildOf), the inverse of the parent term KIN_210."@en)
 SubObjectPropertyOf(<http://purl.org/ga4gh/kin.owl#KIN_211> <http://purl.org/ga4gh/kin.owl#KIN_210>)
 
 # Object Property: KIN_212 (isBiologicalPaternalGreatGrandparentOf)
 
 AnnotationAssertion(rdfs:label <http://purl.org/ga4gh/kin.owl#KIN_212> "isBiologicalPaternalGreatGrandparentOf"@en)
-AnnotationAssertion(<http://www.w3.org/2004/02/skos/core#definition> <http://purl.org/ga4gh/kin.owl#KIN_212> "A relation between a person and a biological father (sperm) of that person's biological grandparent."@en)
+AnnotationAssertion(<http://www.w3.org/2004/02/skos/core#definition> <http://purl.org/ga4gh/kin.owl#KIN_212> "A relation between a person and a biological child of that person's biological grandson (sperm): the person is a biological grandparent of the other person's biological father (sperm). 'Paternal' names the line of descent and says nothing about the sex of the great-grandparent."@en)
 AnnotationAssertion(rdfs:comment <http://purl.org/ga4gh/kin.owl#KIN_212> "No inverse: KIN does not define a maternal or paternal form of the reverse direction. State the reverse with KIN_047 (isBiologicalGreatGrandchildOf), the inverse of the parent term KIN_210."@en)
 SubObjectPropertyOf(<http://purl.org/ga4gh/kin.owl#KIN_212> <http://purl.org/ga4gh/kin.owl#KIN_210>)
 
