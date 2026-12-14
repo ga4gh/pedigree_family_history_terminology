@@ -101,6 +101,31 @@ class OntologyTest extends AbstractOntologyTest {
 	}
 
 	/**
+	 * Proposed, under review. The three older donor terms are deprecated: the donor role is stated with KIN_222
+	 * (isGameteDonorOf) and the biological fact with a separate term. Each deprecated term points, with
+	 * oboInOwl:consider, to the active terms that replace it together.
+	 */
+	@Test
+	public void testDeprecatedDonorTermsPointToTheirReplacements() {
+		Set<String> active = getActiveObjectProperties().stream()
+			.map(op -> op.getIRI().getShortForm())
+			.collect(Collectors.toSet());
+
+		for (String id : Arrays.asList("KIN_004", "KIN_006", "KIN_038")) {
+			assertFalse(active.contains(id), id + " is not deprecated");
+			Set<String> consider = fhOntology.annotationAssertionAxioms(getNamedObjectProperty(id).getIRI())
+				.filter(a -> a.getProperty().getIRI().toString()
+					.equals("http://www.geneontology.org/formats/oboInOwl#consider"))
+				.map(a -> a.getValue().asIRI().get().getShortForm())
+				.collect(Collectors.toSet());
+			assertEquals(2, consider.size(), id + " does not name two terms to consider");
+			assertTrue(consider.contains("KIN_222"), id + " does not point to KIN_222");
+			assertTrue(active.containsAll(consider), id + " points to a term that is not active: " + consider);
+		}
+		reasoner.dispose();
+	}
+
+	/**
 	 * This test checks that the ontology is inconsistent when an invalid family graph is created. In this case, the
 	 * following graph is created:
 	 *

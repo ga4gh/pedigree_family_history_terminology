@@ -78,14 +78,11 @@ KIN:028,isBiologicalFatherOf,skos:closeMatch,NFTH,natural father
 KIN:003,isBiologicalParentOf,skos:closeMatch,NPRN,natural parent
 KIN:224,isEggParentOf,skos:broadMatch,NPRN,natural parent
 KIN:225,isSpermParentOf,skos:broadMatch,NPRN,natural parent
-KIN:004,isSpermDonorOf,skos:broadMatch,NFTH,natural father
-KIN:038,isOvumDonorOf,skos:broadMatch,NMTH,natural mother
 KIN:005,isGestationalCarrierOf,skos:closeMatch,GESTM,gestational mother
 KIN:001,isRelativeOf,skos:broadMatch,FAMMEMB,family member
 KIN:002,isBiologicalRelativeOf,skos:broadMatch,FAMMEMB,family member
 KIN:019,isSocialLegalRelativeOf,skos:broadMatch,FAMMEMB,family member
 KIN:020,isParentFigureOf,skos:closeMatch,PRN,parent
-KIN:006,isSurrogateOvumDonorOf,skos:broadMatch,NMTH,natural mother
 KIN:022,isAdoptiveParentOf,skos:narrowMatch,ADOPTF,adoptive father
 KIN:022,isAdoptiveParentOf,skos:narrowMatch,ADOPTM,adoptive mother
 KIN:024,isSiblingFigureOf,skos:narrowMatch,BRO,brother

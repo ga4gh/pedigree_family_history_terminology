@@ -36,6 +36,9 @@ Deprecated identifiers stay in the ontology and are never reused. Each is marked
 | `KIN_059` | isPaternalUncleOf | `KIN_203` isBiologicalPaternalParentalSiblingOf | As above |
 | `KIN_060` | isMaternalAuntOf | `KIN_202` isBiologicalMaternalParentalSiblingOf | As above |
 | `KIN_061` | isPaternalAuntOf | `KIN_203` isBiologicalPaternalParentalSiblingOf | As above |
+| `KIN_004` | isSpermDonorOf | `KIN_225` isSpermParentOf and `KIN_222` isGameteDonorOf, together | Proposed, under review. The biological fact and the donor role are stated separately |
+| `KIN_006` | isSurrogateOvumDonorOf | `KIN_027` isBiologicalMotherOf and `KIN_222` isGameteDonorOf, together | Proposed, under review |
+| `KIN_038` | isOvumDonorOf | `KIN_224` isEggParentOf and `KIN_222` isGameteDonorOf, together | Proposed, under review |
 
 ## 3. Relabelled, same meaning
 

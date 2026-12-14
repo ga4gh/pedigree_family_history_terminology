@@ -30,9 +30,7 @@ Declaration(Class(<http://purl.org/ga4gh/kin.owl#KIN_998>))
 Declaration(ObjectProperty(<http://purl.org/ga4gh/kin.owl#KIN_001>))
 Declaration(ObjectProperty(<http://purl.org/ga4gh/kin.owl#KIN_002>))
 Declaration(ObjectProperty(<http://purl.org/ga4gh/kin.owl#KIN_003>))
-Declaration(ObjectProperty(<http://purl.org/ga4gh/kin.owl#KIN_004>))
 Declaration(ObjectProperty(<http://purl.org/ga4gh/kin.owl#KIN_005>))
-Declaration(ObjectProperty(<http://purl.org/ga4gh/kin.owl#KIN_006>))
 Declaration(ObjectProperty(<http://purl.org/ga4gh/kin.owl#KIN_007>))
 Declaration(ObjectProperty(<http://purl.org/ga4gh/kin.owl#KIN_008>))
 Declaration(ObjectProperty(<http://purl.org/ga4gh/kin.owl#KIN_009>))
@@ -58,7 +56,6 @@ Declaration(ObjectProperty(<http://purl.org/ga4gh/kin.owl#KIN_028>))
 Declaration(ObjectProperty(<http://purl.org/ga4gh/kin.owl#KIN_029>))
 Declaration(ObjectProperty(<http://purl.org/ga4gh/kin.owl#KIN_032>))
 Declaration(ObjectProperty(<http://purl.org/ga4gh/kin.owl#KIN_036>))
-Declaration(ObjectProperty(<http://purl.org/ga4gh/kin.owl#KIN_038>))
 Declaration(ObjectProperty(<http://purl.org/ga4gh/kin.owl#KIN_047>))
 Declaration(ObjectProperty(<http://purl.org/ga4gh/kin.owl#KIN_050>))
 Declaration(ObjectProperty(<http://purl.org/ga4gh/kin.owl#KIN_052>))
@@ -107,6 +104,10 @@ Declaration(ObjectProperty(<http://purl.org/ga4gh/kin.owl#KIN_058>))
 Declaration(ObjectProperty(<http://purl.org/ga4gh/kin.owl#KIN_059>))
 Declaration(ObjectProperty(<http://purl.org/ga4gh/kin.owl#KIN_060>))
 Declaration(ObjectProperty(<http://purl.org/ga4gh/kin.owl#KIN_061>))
+# Deprecated in v1 with the donor role terms (proposed, under review)
+Declaration(ObjectProperty(<http://purl.org/ga4gh/kin.owl#KIN_004>))
+Declaration(ObjectProperty(<http://purl.org/ga4gh/kin.owl#KIN_006>))
+Declaration(ObjectProperty(<http://purl.org/ga4gh/kin.owl#KIN_038>))
 
 Declaration(AnnotationProperty(<http://www.w3.org/2004/02/skos/core#altLabel>))
 Declaration(AnnotationProperty(<http://www.w3.org/2004/02/skos/core#definition>))
@@ -203,20 +204,6 @@ AnnotationAssertion(rdfs:label <http://purl.org/ga4gh/kin.owl#KIN_032> "isBiolog
 AnnotationAssertion(<http://www.w3.org/2004/02/skos/core#definition> <http://purl.org/ga4gh/kin.owl#KIN_032> "A relation that indicates that a person is the biological child of another person, having been conceived from that person's egg or sperm."@en)
 SubObjectPropertyOf(<http://purl.org/ga4gh/kin.owl#KIN_032> <http://purl.org/ga4gh/kin.owl#KIN_002>)
 
-# Object Property: KIN_004 (isSpermDonorOf)
-
-AnnotationAssertion(rdfs:label <http://purl.org/ga4gh/kin.owl#KIN_004> "isSpermDonorOf"@en)
-AnnotationAssertion(<http://www.w3.org/2004/02/skos/core#definition> <http://purl.org/ga4gh/kin.owl#KIN_004> "A relation between a person who donated their sperm and the child."@en)
-AnnotationAssertion(rdfs:comment <http://purl.org/ga4gh/kin.owl#KIN_004> "No inverse: the relation is stated from the donor to the child only, so that it has a single representation."@en)
-SubObjectPropertyOf(<http://purl.org/ga4gh/kin.owl#KIN_004> <http://purl.org/ga4gh/kin.owl#KIN_002>)
-
-# Object Property: KIN_038 (isOvumDonorOf)
-
-AnnotationAssertion(rdfs:label <http://purl.org/ga4gh/kin.owl#KIN_038> "isOvumDonorOf"@en)
-AnnotationAssertion(<http://www.w3.org/2004/02/skos/core#definition> <http://purl.org/ga4gh/kin.owl#KIN_038> "A relation between a person who donated an egg to another to help them conceive and the child."@en)
-AnnotationAssertion(rdfs:comment <http://purl.org/ga4gh/kin.owl#KIN_038> "No inverse: the relation is stated from the donor to the child only, so that it has a single representation."@en)
-SubObjectPropertyOf(<http://purl.org/ga4gh/kin.owl#KIN_038> <http://purl.org/ga4gh/kin.owl#KIN_002>)
-
 # Object Property: KIN_029 (isMitochondrialDonorOf)
 
 AnnotationAssertion(rdfs:label <http://purl.org/ga4gh/kin.owl#KIN_029> "isMitochondrialDonorOf"@en)
@@ -234,14 +221,6 @@ AnnotationAssertion(<http://www.w3.org/2004/02/skos/core#definition> <http://pur
 AnnotationAssertion(rdfs:comment <http://purl.org/ga4gh/kin.owl#KIN_005> "No inverse: the relation is stated from the gestational carrier to the child only, so that it has a single representation. The former inverse, KIN_039 (hasGestationalCarrier), is deprecated."@en)
 SubObjectPropertyOf(<http://purl.org/ga4gh/kin.owl#KIN_005> <http://purl.org/ga4gh/kin.owl#KIN_002>)
 InverseFunctionalObjectProperty(<http://purl.org/ga4gh/kin.owl#KIN_005>)
-
-# Object Property: KIN_006 (isSurrogateOvumDonorOf)
-
-AnnotationAssertion(rdfs:label <http://purl.org/ga4gh/kin.owl#KIN_006> "isSurrogateOvumDonorOf"@en)
-AnnotationAssertion(<http://www.w3.org/2004/02/skos/core#definition> <http://purl.org/ga4gh/kin.owl#KIN_006> "A relation between a person who carried their own fertilised egg in their womb and gave birth to a child on behalf of another, and the child."@en)
-AnnotationAssertion(rdfs:comment <http://purl.org/ga4gh/kin.owl#KIN_006> "No inverse: the relation is stated from the donor to the child only, so that it has a single representation."@en)
-SubObjectPropertyOf(<http://purl.org/ga4gh/kin.owl#KIN_006> <http://purl.org/ga4gh/kin.owl#KIN_002>)
-InverseFunctionalObjectProperty(<http://purl.org/ga4gh/kin.owl#KIN_006>)
 
 # Object Property: KIN_007 (isBiologicalSiblingOf)
 
@@ -707,6 +686,30 @@ AnnotationAssertion(owl:deprecated <http://purl.org/ga4gh/kin.owl#KIN_061> "true
 AnnotationAssertion(rdfs:label <http://purl.org/ga4gh/kin.owl#KIN_061> "obsolete isPaternalAuntOf"@en)
 AnnotationAssertion(<http://www.w3.org/2004/02/skos/core#definition> <http://purl.org/ga4gh/kin.owl#KIN_061> "DEPRECATED. Use KIN_203 (isBiologicalPaternalParentalSiblingOf). Gender of individuals removed from KIN ontology. A relation between a woman and the child of that woman's brother."@en)
 AnnotationAssertion(oboInOwl:consider <http://purl.org/ga4gh/kin.owl#KIN_061> <http://purl.org/ga4gh/kin.owl#KIN_203>)
+
+# KIN_004 (isSpermDonorOf) — deprecated (proposed, under review); the donor role is stated with KIN_222
+
+AnnotationAssertion(owl:deprecated <http://purl.org/ga4gh/kin.owl#KIN_004> "true"^^xsd:boolean)
+AnnotationAssertion(rdfs:label <http://purl.org/ga4gh/kin.owl#KIN_004> "obsolete isSpermDonorOf"@en)
+AnnotationAssertion(<http://www.w3.org/2004/02/skos/core#definition> <http://purl.org/ga4gh/kin.owl#KIN_004> "DEPRECATED (proposed, under review). State the two facts separately: KIN_225 (isSpermParentOf) for the biological fact and KIN_222 (isGameteDonorOf) for the donor role. A relation between a person who donated their sperm and the child."@en)
+AnnotationAssertion(oboInOwl:consider <http://purl.org/ga4gh/kin.owl#KIN_004> <http://purl.org/ga4gh/kin.owl#KIN_225>)
+AnnotationAssertion(oboInOwl:consider <http://purl.org/ga4gh/kin.owl#KIN_004> <http://purl.org/ga4gh/kin.owl#KIN_222>)
+
+# KIN_006 (isSurrogateOvumDonorOf) — deprecated (proposed, under review); the donor role is stated with KIN_222
+
+AnnotationAssertion(owl:deprecated <http://purl.org/ga4gh/kin.owl#KIN_006> "true"^^xsd:boolean)
+AnnotationAssertion(rdfs:label <http://purl.org/ga4gh/kin.owl#KIN_006> "obsolete isSurrogateOvumDonorOf"@en)
+AnnotationAssertion(<http://www.w3.org/2004/02/skos/core#definition> <http://purl.org/ga4gh/kin.owl#KIN_006> "DEPRECATED (proposed, under review). State the two facts separately: KIN_027 (isBiologicalMotherOf) for the biological fact, egg and gestation, and KIN_222 (isGameteDonorOf) for the role of acting on behalf of another. A relation between a person who carried their own fertilised egg in their womb and gave birth to a child on behalf of another, and the child."@en)
+AnnotationAssertion(oboInOwl:consider <http://purl.org/ga4gh/kin.owl#KIN_006> <http://purl.org/ga4gh/kin.owl#KIN_027>)
+AnnotationAssertion(oboInOwl:consider <http://purl.org/ga4gh/kin.owl#KIN_006> <http://purl.org/ga4gh/kin.owl#KIN_222>)
+
+# KIN_038 (isOvumDonorOf) — deprecated (proposed, under review); the donor role is stated with KIN_222
+
+AnnotationAssertion(owl:deprecated <http://purl.org/ga4gh/kin.owl#KIN_038> "true"^^xsd:boolean)
+AnnotationAssertion(rdfs:label <http://purl.org/ga4gh/kin.owl#KIN_038> "obsolete isOvumDonorOf"@en)
+AnnotationAssertion(<http://www.w3.org/2004/02/skos/core#definition> <http://purl.org/ga4gh/kin.owl#KIN_038> "DEPRECATED (proposed, under review). State the two facts separately: KIN_224 (isEggParentOf) for the biological fact and KIN_222 (isGameteDonorOf) for the donor role. A relation between a person who donated an egg to another to help them conceive and the child."@en)
+AnnotationAssertion(oboInOwl:consider <http://purl.org/ga4gh/kin.owl#KIN_038> <http://purl.org/ga4gh/kin.owl#KIN_224>)
+AnnotationAssertion(oboInOwl:consider <http://purl.org/ga4gh/kin.owl#KIN_038> <http://purl.org/ga4gh/kin.owl#KIN_222>)
 
 
 ############################
