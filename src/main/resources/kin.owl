@@ -228,7 +228,7 @@ InverseFunctionalObjectProperty(<http://purl.org/ga4gh/kin.owl#KIN_029>)
 
 AnnotationAssertion(rdfs:label <http://purl.org/ga4gh/kin.owl#KIN_005> "isGestationalCarrierOf"@en)
 AnnotationAssertion(oboInOwl:inSubset <http://purl.org/ga4gh/kin.owl#KIN_005> <http://purl.org/ga4gh/kin.owl#pedigree_biological_relationship>)
-AnnotationAssertion(<http://www.w3.org/2004/02/skos/core#definition> <http://purl.org/ga4gh/kin.owl#KIN_005> "A relation between the person who carried a fertilised egg in their womb and gave birth to a child on behalf of another, and the child."@en)
+AnnotationAssertion(<http://www.w3.org/2004/02/skos/core#definition> <http://purl.org/ga4gh/kin.owl#KIN_005> "A relation between a person who carried the pregnancy and gave birth to a child, without having provided the egg, and the child. It applies whether the pregnancy was carried on behalf of another person or for the carrier themselves, for example with a donated egg."@en)
 AnnotationAssertion(rdfs:comment <http://purl.org/ga4gh/kin.owl#KIN_005> "No inverse: the relation is stated from the gestational carrier to the child only, so that it has a single representation. The former inverse, KIN_039 (hasGestationalCarrier), is deprecated."@en)
 SubObjectPropertyOf(<http://purl.org/ga4gh/kin.owl#KIN_005> <http://purl.org/ga4gh/kin.owl#KIN_002>)
 InverseFunctionalObjectProperty(<http://purl.org/ga4gh/kin.owl#KIN_005>)
