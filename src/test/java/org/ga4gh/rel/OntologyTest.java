@@ -8,9 +8,11 @@ import org.semanticweb.owlapi.profiles.OWLProfileViolation;
 import org.semanticweb.owlapi.reasoner.*;
 
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
+import java.util.TreeSet;
 import java.util.stream.Collectors;
 
 import static org.junit.jupiter.api.Assertions.*;
@@ -421,6 +423,67 @@ class OntologyTest extends AbstractOntologyTest {
 			assertFalse(isEntailed(hermit, "KIN_204", bart, lisa));
 			assertFalse(isEntailed(hermit, "KIN_201", homer, bart));
 			assertFalse(isEntailed(hermit, "KIN_008", homer, homer));
+		} finally {
+			hermit.dispose();
+			reasoner.dispose();
+		}
+	}
+
+	/**
+	 * Returns the identifiers of the terms tagged (oboInOwl:inSubset) with the given Pedigree subset.
+	 */
+	private Set<String> getSubsetMembers(String subsetId) {
+		IRI inSubset = IRI.create("http://www.geneontology.org/formats/oboInOwl#inSubset");
+		IRI subset = IRI.create(FH_IRI + subsetId);
+		return fhOntology.axioms(AxiomType.ANNOTATION_ASSERTION)
+			.filter(ax -> ax.getProperty().getIRI().equals(inSubset))
+			.filter(ax -> ax.getValue().asIRI().isPresent() && ax.getValue().asIRI().get().equals(subset))
+			.map(ax -> ((IRI) ax.getSubject()).getFragment())
+			.collect(Collectors.toCollection(TreeSet::new));
+	}
+
+	/**
+	 * The two Pedigree subsets hold exactly the expected terms. Every member is an active (non-deprecated) object
+	 * property, and sits in the matching branch: under KIN_002 for the biological subset, at or under KIN_019 for
+	 * the social/legal subset.
+	 */
+	@Test
+	public void testPedigreeSubsets() {
+		Set<String> biological = getSubsetMembers("pedigree_biological_relationship");
+		Set<String> socialLegal = getSubsetMembers("pedigree_social_legal_relationship");
+
+		assertEquals(new TreeSet<>(Arrays.asList("KIN_005", "KIN_029")), biological);
+		assertEquals(new TreeSet<>(Arrays.asList(
+			"KIN_013", "KIN_014", "KIN_015", "KIN_016", "KIN_017", "KIN_018", "KIN_019", "KIN_020", "KIN_021",
+			"KIN_022", "KIN_023", "KIN_024", "KIN_025", "KIN_026", "KIN_050", "KIN_052", "KIN_053", "KIN_056",
+			"KIN_057", "KIN_213", "KIN_214", "KIN_216", "KIN_217", "KIN_218", "KIN_219", "KIN_220", "KIN_221")),
+			socialLegal);
+
+		Set<String> active = getActiveObjectProperties().stream()
+			.map(op -> op.getIRI().getFragment())
+			.collect(Collectors.toSet());
+		assertTrue(active.containsAll(biological), "Biological subset holds a deprecated or undeclared term");
+		assertTrue(active.containsAll(socialLegal), "Social/legal subset holds a deprecated or undeclared term");
+
+		OWLReasoner hermit = createHermitReasoner();
+		try {
+			OWLObjectProperty biologicalRoot = getNamedObjectProperty("KIN_002");
+			OWLObjectProperty socialLegalRoot = getNamedObjectProperty("KIN_019");
+			for (String id : biological) {
+				assertTrue(hermit.isEntailed(dataFactory.getOWLSubObjectPropertyOfAxiom(getNamedObjectProperty(id),
+					biologicalRoot)), id + " is not under KIN_002");
+			}
+			for (String id : socialLegal) {
+				assertTrue(hermit.isEntailed(dataFactory.getOWLSubObjectPropertyOfAxiom(getNamedObjectProperty(id),
+					socialLegalRoot)), id + " is not at or under KIN_019");
+			}
+			// Every active term at or under KIN_019 is in the social/legal subset
+			for (OWLObjectProperty op : getActiveObjectProperties()) {
+				if (hermit.isEntailed(dataFactory.getOWLSubObjectPropertyOfAxiom(op, socialLegalRoot))) {
+					assertTrue(socialLegal.contains(op.getIRI().getFragment()),
+						op.getIRI().getFragment() + " is under KIN_019 but not in the social/legal subset");
+				}
+			}
 		} finally {
 			hermit.dispose();
 			reasoner.dispose();
