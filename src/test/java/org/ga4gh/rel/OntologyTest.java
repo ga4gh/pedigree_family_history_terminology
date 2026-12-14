@@ -322,4 +322,109 @@ class OntologyTest extends AbstractOntologyTest {
 		}
 	}
 
+	/**
+	 * Triplets: A and B are monozygotic (KIN_010); C is polyzygotic (KIN_011) with A and with B. The ontology must
+	 * stay consistent and must not infer that A and B are polyzygotic.
+	 */
+	@Test
+	public void testMixedZygosityTriplets() {
+		Set<OWLAxiom> axioms = new HashSet<>();
+		OWLNamedIndividual[] p = addPeople(axioms, "A", "B", "C");
+		OWLNamedIndividual a = p[0], b = p[1], c = p[2];
+
+		relate(axioms, "KIN_010", a, b);
+		relate(axioms, "KIN_011", c, a);
+		relate(axioms, "KIN_011", c, b);
+		manager.addAxioms(fhOntology, axioms.stream());
+
+		OWLReasoner hermit = createHermitReasoner();
+		try {
+			assertTrue(hermit.isConsistent());
+			// The asserted zygosity is symmetric and is not carried over to the other pair
+			assertTrue(isEntailed(hermit, "KIN_010", b, a));
+			assertTrue(isEntailed(hermit, "KIN_011", a, c));
+			assertFalse(isEntailed(hermit, "KIN_011", a, b));
+			assertFalse(isEntailed(hermit, "KIN_011", b, a));
+			assertFalse(isEntailed(hermit, "KIN_010", a, c));
+			assertFalse(isEntailed(hermit, "KIN_010", b, c));
+			// All three pairs are multiple-birth siblings (KIN_009); the monozygotic pair are full siblings (KIN_008)
+			assertTrue(isEntailed(hermit, "KIN_009", a, b));
+			assertTrue(isEntailed(hermit, "KIN_009", a, c));
+			assertTrue(isEntailed(hermit, "KIN_009", b, c));
+			assertTrue(isEntailed(hermit, "KIN_008", a, b));
+			// Nobody is their own sibling
+			assertFalse(isEntailed(hermit, "KIN_009", a, a));
+		} finally {
+			hermit.dispose();
+			reasoner.dispose();
+		}
+	}
+
+	/**
+	 * Two people carried in the same pregnancy (KIN_009) with different egg parents and different sperm parents. The
+	 * ontology must stay consistent and must not infer that they are full or biological siblings.
+	 */
+	@Test
+	public void testCoGestationWithDifferentGeneticParents() {
+		Set<OWLAxiom> axioms = new HashSet<>();
+		OWLNamedIndividual[] p = addPeople(axioms, "X", "Y", "EggParentX", "SpermParentX", "EggParentY", "SpermParentY");
+		OWLNamedIndividual x = p[0], y = p[1];
+
+		relate(axioms, "KIN_009", x, y);
+		relate(axioms, "KIN_224", p[2], x);
+		relate(axioms, "KIN_225", p[3], x);
+		relate(axioms, "KIN_224", p[4], y);
+		relate(axioms, "KIN_225", p[5], y);
+		manager.addAxioms(fhOntology, axioms.stream());
+
+		OWLReasoner hermit = createHermitReasoner();
+		try {
+			assertTrue(hermit.isConsistent());
+			assertTrue(isEntailed(hermit, "KIN_009", y, x));
+			assertTrue(isEntailed(hermit, "KIN_002", x, y));
+			assertFalse(isEntailed(hermit, "KIN_008", x, y));
+			assertFalse(isEntailed(hermit, "KIN_007", x, y));
+		} finally {
+			hermit.dispose();
+			reasoner.dispose();
+		}
+	}
+
+	/**
+	 * A biological sibling of a biological parent is a parental sibling (KIN_201), and the child is that person's
+	 * nibling (KIN_215). Full siblings are not inferred to be each other's cousins.
+	 *
+	 * Herb -> full sibling -> Homer
+	 * Homer -> biological parent -> Bart, Lisa
+	 * Herb -> biological parent -> Cousin
+	 */
+	@Test
+	public void testParentalSiblingAndCousinInference() {
+		Set<OWLAxiom> axioms = new HashSet<>();
+		OWLNamedIndividual[] p = addPeople(axioms, "Herb", "Homer", "Bart", "Lisa", "Cousin");
+		OWLNamedIndividual herb = p[0], homer = p[1], bart = p[2], lisa = p[3], cousin = p[4];
+
+		relate(axioms, "KIN_008", herb, homer);
+		relate(axioms, "KIN_200", homer, bart);
+		relate(axioms, "KIN_200", homer, lisa);
+		relate(axioms, "KIN_200", herb, cousin);
+		manager.addAxioms(fhOntology, axioms.stream());
+
+		OWLReasoner hermit = createHermitReasoner();
+		try {
+			assertTrue(hermit.isConsistent());
+			assertTrue(isEntailed(hermit, "KIN_201", herb, bart));
+			assertTrue(isEntailed(hermit, "KIN_215", bart, herb));
+			// KIN_204 = isBiologicalCousinOf
+			assertTrue(isEntailed(hermit, "KIN_204", bart, cousin));
+			assertTrue(isEntailed(hermit, "KIN_204", cousin, lisa));
+			assertFalse(isEntailed(hermit, "KIN_204", bart, lisa));
+			assertFalse(isEntailed(hermit, "KIN_201", homer, bart));
+			assertFalse(isEntailed(hermit, "KIN_008", homer, homer));
+		} finally {
+			hermit.dispose();
+			reasoner.dispose();
+		}
+	}
+
 }

@@ -120,7 +120,6 @@ AnnotationAssertion(rdfs:label <http://purl.org/ga4gh/kin.owl#KIN_001> "isRelati
 AnnotationAssertion(<http://www.w3.org/2004/02/skos/core#definition> <http://purl.org/ga4gh/kin.owl#KIN_001> "A relation that indicates that a person is connected to another biologically or through a socio-legal relationship."@en)
 SubObjectPropertyOf(<http://purl.org/ga4gh/kin.owl#KIN_001> owl:topObjectProperty)
 SymmetricObjectProperty(<http://purl.org/ga4gh/kin.owl#KIN_001>)
-TransitiveObjectProperty(<http://purl.org/ga4gh/kin.owl#KIN_001>)
 ObjectPropertyDomain(<http://purl.org/ga4gh/kin.owl#KIN_001> <http://purl.org/ga4gh/kin.owl#KIN_998>)
 ObjectPropertyRange(<http://purl.org/ga4gh/kin.owl#KIN_001> <http://purl.org/ga4gh/kin.owl#KIN_998>)
 
@@ -228,31 +227,29 @@ AnnotationAssertion(rdfs:label <http://purl.org/ga4gh/kin.owl#KIN_008> "isFullSi
 AnnotationAssertion(<http://www.w3.org/2004/02/skos/core#definition> <http://purl.org/ga4gh/kin.owl#KIN_008> "A relation between two people that have both biological parents (sperm, egg) in common."@en)
 SubObjectPropertyOf(<http://purl.org/ga4gh/kin.owl#KIN_008> <http://purl.org/ga4gh/kin.owl#KIN_007>)
 SymmetricObjectProperty(<http://purl.org/ga4gh/kin.owl#KIN_008>)
-TransitiveObjectProperty(<http://purl.org/ga4gh/kin.owl#KIN_008>)
 
 # Object Property: KIN_009 (isMultipleBirthSiblingOf)
 
 AnnotationAssertion(rdfs:label <http://purl.org/ga4gh/kin.owl#KIN_009> "isMultipleBirthSiblingOf"@en)
 AnnotationAssertion(<http://www.w3.org/2004/02/skos/core#definition> <http://purl.org/ga4gh/kin.owl#KIN_009> "A relation between two people born at the same birth."@en)
-SubObjectPropertyOf(<http://purl.org/ga4gh/kin.owl#KIN_009> <http://purl.org/ga4gh/kin.owl#KIN_008>)
+AnnotationAssertion(rdfs:comment <http://purl.org/ga4gh/kin.owl#KIN_009> "Says nothing about genetic parentage: two people carried in the same pregnancy can have different egg parents, different sperm parents or both. Use KIN_010 or KIN_011 when zygosity is known."@en)
+SubObjectPropertyOf(<http://purl.org/ga4gh/kin.owl#KIN_009> <http://purl.org/ga4gh/kin.owl#KIN_002>)
 SymmetricObjectProperty(<http://purl.org/ga4gh/kin.owl#KIN_009>)
-TransitiveObjectProperty(<http://purl.org/ga4gh/kin.owl#KIN_009>)
 
 # Object Property: KIN_010 (isMonozygoticMultipleBirthSiblingOf)
 
 AnnotationAssertion(rdfs:label <http://purl.org/ga4gh/kin.owl#KIN_010> "isMonozygoticMultipleBirthSiblingOf"@en)
 AnnotationAssertion(<http://www.w3.org/2004/02/skos/core#definition> <http://purl.org/ga4gh/kin.owl#KIN_010> "A relation between two people born at the same birth from a single fertilised ovum that splits."@en)
+SubObjectPropertyOf(<http://purl.org/ga4gh/kin.owl#KIN_010> <http://purl.org/ga4gh/kin.owl#KIN_008>)
 SubObjectPropertyOf(<http://purl.org/ga4gh/kin.owl#KIN_010> <http://purl.org/ga4gh/kin.owl#KIN_009>)
 SymmetricObjectProperty(<http://purl.org/ga4gh/kin.owl#KIN_010>)
-TransitiveObjectProperty(<http://purl.org/ga4gh/kin.owl#KIN_010>)
 
 # Object Property: KIN_011 (isPolyzygoticMultipleBirthSiblingOf)
 
 AnnotationAssertion(rdfs:label <http://purl.org/ga4gh/kin.owl#KIN_011> "isPolyzygoticMultipleBirthSiblingOf"@en)
-AnnotationAssertion(<http://www.w3.org/2004/02/skos/core#definition> <http://purl.org/ga4gh/kin.owl#KIN_011> "A relation between two people born at the same birth from fertilisation of more than two ovums discharged in a single ovarian cycle."@en)
+AnnotationAssertion(<http://www.w3.org/2004/02/skos/core#definition> <http://purl.org/ga4gh/kin.owl#KIN_011> "A relation between two people born at the same birth who developed from different zygotes (separately fertilised ova), for example dizygotic twins."@en)
 SubObjectPropertyOf(<http://purl.org/ga4gh/kin.owl#KIN_011> <http://purl.org/ga4gh/kin.owl#KIN_009>)
 SymmetricObjectProperty(<http://purl.org/ga4gh/kin.owl#KIN_011>)
-TransitiveObjectProperty(<http://purl.org/ga4gh/kin.owl#KIN_011>)
 
 # Object Property: KIN_012 (isHalfSiblingOf)
 
@@ -702,6 +699,9 @@ SubObjectPropertyOf(ObjectPropertyChain(<http://purl.org/ga4gh/kin.owl#KIN_200> 
 
 # Biological great-grandparent from grandparent + biological parent
 SubObjectPropertyOf(ObjectPropertyChain(<http://purl.org/ga4gh/kin.owl#KIN_207> <http://purl.org/ga4gh/kin.owl#KIN_200>) <http://purl.org/ga4gh/kin.owl#KIN_210>)
+
+# Biological parental sibling from biological sibling + biological parent
+SubObjectPropertyOf(ObjectPropertyChain(<http://purl.org/ga4gh/kin.owl#KIN_007> <http://purl.org/ga4gh/kin.owl#KIN_200>) <http://purl.org/ga4gh/kin.owl#KIN_201>)
 
 # Biological cousin from biological child + biological sibling + biological parent
 SubObjectPropertyOf(ObjectPropertyChain(<http://purl.org/ga4gh/kin.owl#KIN_032> <http://purl.org/ga4gh/kin.owl#KIN_007> <http://purl.org/ga4gh/kin.owl#KIN_200>) <http://purl.org/ga4gh/kin.owl#KIN_204>)
