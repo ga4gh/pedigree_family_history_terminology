@@ -20,7 +20,7 @@ KIN:203,isBiologicalPaternalParentalSiblingOf,skos:narrowMatch,PAUNT,paternal au
 KIN:203,isBiologicalPaternalParentalSiblingOf,skos:narrowMatch,PUNCLE,paternal uncle
 KIN:215,isBiologicalNiblingOf,skos:narrowMatch,NEPHEW,nephew
 KIN:215,isBiologicalNiblingOf,skos:narrowMatch,NIECE,niece
-KIN:215,isBiologicalNiblingOf,skos:exactMatch,NIENEPH,niece/nephew
+KIN:215,isBiologicalNiblingOf,skos:broadMatch,NIENEPH,niece/nephew
 KIN:013,isSocialLegalParentalSiblingOf,skos:narrowMatch,AUNT,aunt
 KIN:013,isSocialLegalParentalSiblingOf,skos:narrowMatch,UNCLE,uncle
 KIN:213,isSocialLegalMaternalParentalSiblingOf,skos:narrowMatch,MAUNT,maternal aunt
@@ -124,8 +124,8 @@ KIN:019,isSocialLegalRelativeOf,skos:narrowMatch,MTHINLOAW,mother-in-law
 KIN:007,isBiologicalSiblingOf,skos:narrowMatch,NBRO,natural brother
 KIN:032,isBiologicalChildOf,skos:closeMatch,NCHILD,natural child
 KIN:032,isBiologicalChildOf,skos:narrowMatch,DAU,natural daughter
-KIN:032,isBiologicalChildOf,skos:narrowMatch,NFTHF,natural father of fetus
-KIN:032,isBiologicalChildOf,skos:narrowMatch,NMTHF,natural mother of fetus
+KIN:028,isBiologicalFatherOf,skos:narrowMatch,NFTHF,natural father of fetus
+KIN:027,isBiologicalMotherOf,skos:narrowMatch,NMTHF,natural mother of fetus
 KIN:007,isBiologicalSiblingOf,skos:narrowMatch,NSIS,natural sister
 KIN:032,isBiologicalChildOf,skos:narrowMatch,SON,natural son
 KIN:050,isSeparatedPartnerOf,skos:closeMatch,FMRSPS,former spouse
