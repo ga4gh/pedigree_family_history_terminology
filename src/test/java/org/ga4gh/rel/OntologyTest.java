@@ -61,6 +61,46 @@ class OntologyTest extends AbstractOntologyTest {
 	}
 
 	/**
+	 * Deprecated terms follow one convention: the identifier stays, the label starts with "obsolete", and
+	 * oboInOwl:consider points to the active term or terms to use in its place. KIN_031 (hasSex) has no
+	 * replacement inside KIN.
+	 */
+	@Test
+	public void testDeprecatedTermsFollowOneConvention() {
+		Set<OWLObjectProperty> active = new HashSet<>(getActiveObjectProperties());
+		List<OWLObjectProperty> deprecated = fhOntology.objectPropertiesInSignature()
+			.filter(op -> op.getIRI().toString().startsWith(FH_IRI.toString()))
+			.filter(op -> !active.contains(op))
+			.collect(Collectors.toList());
+		assertFalse(deprecated.isEmpty());
+
+		for (OWLObjectProperty op : deprecated) {
+			String id = op.getIRI().getShortForm();
+			List<String> labels = fhOntology.annotationAssertionAxioms(op.getIRI())
+				.filter(a -> a.getProperty().isLabel())
+				.map(a -> a.getValue().asLiteral().get().getLiteral())
+				.collect(Collectors.toList());
+			assertEquals(1, labels.size(), id + " does not have exactly one label");
+			assertTrue(labels.get(0).startsWith("obsolete "), id + " has a label without the obsolete prefix");
+
+			List<IRI> consider = fhOntology.annotationAssertionAxioms(op.getIRI())
+				.filter(a -> a.getProperty().getIRI().toString()
+					.equals("http://www.geneontology.org/formats/oboInOwl#consider"))
+				.map(a -> a.getValue().asIRI().get())
+				.collect(Collectors.toList());
+			if (!id.equals("KIN_031")) {
+				assertFalse(consider.isEmpty(), id + " does not say which term to consider in its place");
+			}
+			for (IRI target : consider) {
+				assertTrue(active.contains(dataFactory.getOWLObjectProperty(target)),
+					id + " points to " + target.getShortForm() + ", which is not an active term");
+			}
+			assertEquals(0, fhOntology.axioms(op).count(), id + " still has logical axioms");
+		}
+		reasoner.dispose();
+	}
+
+	/**
 	 * This test checks that the ontology is inconsistent when an invalid family graph is created. In this case, the
 	 * following graph is created:
 	 *

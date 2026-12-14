@@ -117,6 +117,9 @@ Declaration(AnnotationProperty(oboInOwl:inSubset))
 Declaration(AnnotationProperty(<http://purl.org/ga4gh/kin.owl#pedigree_biological_relationship>))
 Declaration(AnnotationProperty(<http://purl.org/ga4gh/kin.owl#pedigree_social_legal_relationship>))
 
+# Points from a deprecated term to the terms to consider in its place
+Declaration(AnnotationProperty(oboInOwl:consider))
+
 
 ############################
 #   Subsets
@@ -645,56 +648,65 @@ SubObjectPropertyOf(<http://purl.org/ga4gh/kin.owl#KIN_218> <http://purl.org/ga4
 # KIN_030 (isConsanguineousPartnerOf) — deprecated; consanguinity moved to Relationship.consanguinity field
 
 AnnotationAssertion(owl:deprecated <http://purl.org/ga4gh/kin.owl#KIN_030> "true"^^xsd:boolean)
-AnnotationAssertion(rdfs:label <http://purl.org/ga4gh/kin.owl#KIN_030> "isConsanguineousPartnerOf"@en)
+AnnotationAssertion(rdfs:label <http://purl.org/ga4gh/kin.owl#KIN_030> "obsolete isConsanguineousPartnerOf"@en)
 AnnotationAssertion(<http://www.w3.org/2004/02/skos/core#definition> <http://purl.org/ga4gh/kin.owl#KIN_030> "DEPRECATED. Consanguinity is now represented by the consanguinity field on the Pedigree Relationship concept. A socio-legal relationship between two people who live together, share a common domestic life and are closely related biologically (second cousins or closer)."@en)
+AnnotationAssertion(oboInOwl:consider <http://purl.org/ga4gh/kin.owl#KIN_030> <http://purl.org/ga4gh/kin.owl#KIN_026>)
 
 # KIN_031 (hasSex) — deprecated; sex removed from KIN ontology
 
 AnnotationAssertion(owl:deprecated <http://purl.org/ga4gh/kin.owl#KIN_031> "true"^^xsd:boolean)
-AnnotationAssertion(rdfs:label <http://purl.org/ga4gh/kin.owl#KIN_031> "hasSex"@en)
+AnnotationAssertion(rdfs:label <http://purl.org/ga4gh/kin.owl#KIN_031> "obsolete hasSex"@en)
 AnnotationAssertion(<http://www.w3.org/2004/02/skos/core#definition> <http://purl.org/ga4gh/kin.owl#KIN_031> "DEPRECATED. Sex is now represented on the Individual concept in the Pedigree Standard. A relation used to indicate the sex of a person."@en)
 
 # KIN_039 (hasGestationalCarrier) — deprecated; replaced by inverse KIN_005 (isGestationalCarrierOf)
 
 AnnotationAssertion(owl:deprecated <http://purl.org/ga4gh/kin.owl#KIN_039> "true"^^xsd:boolean)
-AnnotationAssertion(rdfs:label <http://purl.org/ga4gh/kin.owl#KIN_039> "hasGestationalCarrier"@en)
+AnnotationAssertion(rdfs:label <http://purl.org/ga4gh/kin.owl#KIN_039> "obsolete hasGestationalCarrier"@en)
 AnnotationAssertion(<http://www.w3.org/2004/02/skos/core#definition> <http://purl.org/ga4gh/kin.owl#KIN_039> "DEPRECATED. Use the inverse KIN_005 (isGestationalCarrierOf). A relation between the child and a person who carried a fertilised egg in their womb and gave birth to a child on behalf of another."@en)
+AnnotationAssertion(oboInOwl:consider <http://purl.org/ga4gh/kin.owl#KIN_039> <http://purl.org/ga4gh/kin.owl#KIN_005>)
 
-# KIN_046 (hasParentalSibling) — deprecated; replaced by inverse KIN_201 (isBiologicalParentalSiblingOf)
+# KIN_046 (hasParentalSibling) — deprecated; use KIN_215 (isBiologicalNiblingOf) or KIN_216 (isSocialLegalNiblingOf)
 
 AnnotationAssertion(owl:deprecated <http://purl.org/ga4gh/kin.owl#KIN_046> "true"^^xsd:boolean)
-AnnotationAssertion(rdfs:label <http://purl.org/ga4gh/kin.owl#KIN_046> "hasParentalSibling"@en)
-AnnotationAssertion(<http://www.w3.org/2004/02/skos/core#definition> <http://purl.org/ga4gh/kin.owl#KIN_046> "DEPRECATED. Use the inverse of KIN_201 (isBiologicalParentalSiblingOf) or KIN_013 (isSocialLegalParentalSiblingOf). A relation that indicates that a person has a parental sibling relationship with another person."@en)
+AnnotationAssertion(rdfs:label <http://purl.org/ga4gh/kin.owl#KIN_046> "obsolete hasParentalSibling"@en)
+AnnotationAssertion(<http://www.w3.org/2004/02/skos/core#definition> <http://purl.org/ga4gh/kin.owl#KIN_046> "DEPRECATED. Use KIN_215 (isBiologicalNiblingOf) or KIN_216 (isSocialLegalNiblingOf), the inverses of KIN_201 (isBiologicalParentalSiblingOf) and KIN_013 (isSocialLegalParentalSiblingOf). A relation that indicates that a person has a parental sibling relationship with another person."@en)
+AnnotationAssertion(oboInOwl:consider <http://purl.org/ga4gh/kin.owl#KIN_046> <http://purl.org/ga4gh/kin.owl#KIN_215>)
+AnnotationAssertion(oboInOwl:consider <http://purl.org/ga4gh/kin.owl#KIN_046> <http://purl.org/ga4gh/kin.owl#KIN_216>)
 
 # KIN_051 (isSeparatedConsanguineousPartnerOf) — deprecated; consanguinity moved to Relationship.consanguinity
 
 AnnotationAssertion(owl:deprecated <http://purl.org/ga4gh/kin.owl#KIN_051> "true"^^xsd:boolean)
-AnnotationAssertion(rdfs:label <http://purl.org/ga4gh/kin.owl#KIN_051> "isSeparatedConsanguineousPartnerOf"@en)
+AnnotationAssertion(rdfs:label <http://purl.org/ga4gh/kin.owl#KIN_051> "obsolete isSeparatedConsanguineousPartnerOf"@en)
 AnnotationAssertion(<http://www.w3.org/2004/02/skos/core#definition> <http://purl.org/ga4gh/kin.owl#KIN_051> "DEPRECATED. Consanguinity is now represented by the consanguinity field on the Pedigree Relationship concept. A socio-legal relationship between two separated people who were closely related biologically."@en)
+AnnotationAssertion(oboInOwl:consider <http://purl.org/ga4gh/kin.owl#KIN_051> <http://purl.org/ga4gh/kin.owl#KIN_050>)
 
 # KIN_058 (isMaternalUncleOf) — deprecated; use KIN_202 (isBiologicalMaternalParentalSiblingOf)
 
 AnnotationAssertion(owl:deprecated <http://purl.org/ga4gh/kin.owl#KIN_058> "true"^^xsd:boolean)
-AnnotationAssertion(rdfs:label <http://purl.org/ga4gh/kin.owl#KIN_058> "isMaternalUncleOf"@en)
+AnnotationAssertion(rdfs:label <http://purl.org/ga4gh/kin.owl#KIN_058> "obsolete isMaternalUncleOf"@en)
 AnnotationAssertion(<http://www.w3.org/2004/02/skos/core#definition> <http://purl.org/ga4gh/kin.owl#KIN_058> "DEPRECATED. Use KIN_202 (isBiologicalMaternalParentalSiblingOf). Gender of individuals removed from KIN ontology. A relation between a man and the child of that man's sister."@en)
+AnnotationAssertion(oboInOwl:consider <http://purl.org/ga4gh/kin.owl#KIN_058> <http://purl.org/ga4gh/kin.owl#KIN_202>)
 
 # KIN_059 (isPaternalUncleOf) — deprecated; use KIN_203 (isBiologicalPaternalParentalSiblingOf)
 
 AnnotationAssertion(owl:deprecated <http://purl.org/ga4gh/kin.owl#KIN_059> "true"^^xsd:boolean)
-AnnotationAssertion(rdfs:label <http://purl.org/ga4gh/kin.owl#KIN_059> "isPaternalUncleOf"@en)
+AnnotationAssertion(rdfs:label <http://purl.org/ga4gh/kin.owl#KIN_059> "obsolete isPaternalUncleOf"@en)
 AnnotationAssertion(<http://www.w3.org/2004/02/skos/core#definition> <http://purl.org/ga4gh/kin.owl#KIN_059> "DEPRECATED. Use KIN_203 (isBiologicalPaternalParentalSiblingOf). Gender of individuals removed from KIN ontology. A relation between a man and the child of that man's brother."@en)
+AnnotationAssertion(oboInOwl:consider <http://purl.org/ga4gh/kin.owl#KIN_059> <http://purl.org/ga4gh/kin.owl#KIN_203>)
 
 # KIN_060 (isMaternalAuntOf) — deprecated; use KIN_202 (isBiologicalMaternalParentalSiblingOf)
 
 AnnotationAssertion(owl:deprecated <http://purl.org/ga4gh/kin.owl#KIN_060> "true"^^xsd:boolean)
-AnnotationAssertion(rdfs:label <http://purl.org/ga4gh/kin.owl#KIN_060> "isMaternalAuntOf"@en)
+AnnotationAssertion(rdfs:label <http://purl.org/ga4gh/kin.owl#KIN_060> "obsolete isMaternalAuntOf"@en)
 AnnotationAssertion(<http://www.w3.org/2004/02/skos/core#definition> <http://purl.org/ga4gh/kin.owl#KIN_060> "DEPRECATED. Use KIN_202 (isBiologicalMaternalParentalSiblingOf). Gender of individuals removed from KIN ontology. A relation between a woman and the child of that woman's sister."@en)
+AnnotationAssertion(oboInOwl:consider <http://purl.org/ga4gh/kin.owl#KIN_060> <http://purl.org/ga4gh/kin.owl#KIN_202>)
 
 # KIN_061 (isPaternalAuntOf) — deprecated; use KIN_203 (isBiologicalPaternalParentalSiblingOf)
 
 AnnotationAssertion(owl:deprecated <http://purl.org/ga4gh/kin.owl#KIN_061> "true"^^xsd:boolean)
-AnnotationAssertion(rdfs:label <http://purl.org/ga4gh/kin.owl#KIN_061> "isPaternalAuntOf"@en)
+AnnotationAssertion(rdfs:label <http://purl.org/ga4gh/kin.owl#KIN_061> "obsolete isPaternalAuntOf"@en)
 AnnotationAssertion(<http://www.w3.org/2004/02/skos/core#definition> <http://purl.org/ga4gh/kin.owl#KIN_061> "DEPRECATED. Use KIN_203 (isBiologicalPaternalParentalSiblingOf). Gender of individuals removed from KIN ontology. A relation between a woman and the child of that woman's brother."@en)
+AnnotationAssertion(oboInOwl:consider <http://purl.org/ga4gh/kin.owl#KIN_061> <http://purl.org/ga4gh/kin.owl#KIN_203>)
 
 
 ############################

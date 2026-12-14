@@ -23,7 +23,7 @@ These eight identifiers were biological terms before v1. In v1 they are social/l
 
 ## 2. Deprecated identifiers
 
-Deprecated identifiers stay in the ontology, marked `owl:deprecated`, and are never reused.
+Deprecated identifiers stay in the ontology and are never reused. Each is marked `owl:deprecated`, has a label that starts with "obsolete", has no logical axioms, and points with `oboInOwl:consider` to the active term or terms to use in its place.
 
 | Identifier | Label | Replacement | Note |
 | --- | --- | --- | --- |
