@@ -249,4 +249,77 @@ class OntologyTest extends AbstractOntologyTest {
 		}
 	}
 
+	/**
+	 * KIN_224 (isEggParentOf) and KIN_225 (isSpermParentOf) state gamete parentage with no gestational or social
+	 * meaning. An egg parent is a biological parent, and the maternal grandparent chain follows the egg parent.
+	 *
+	 * Mona -> biological parent -> Marge
+	 * Marge -> egg parent -> Lisa
+	 * Homer -> sperm parent -> Lisa
+	 */
+	@Test
+	public void testGameteParentTerms() {
+		Set<OWLAxiom> axioms = new HashSet<>();
+		OWLNamedIndividual[] p = addPeople(axioms, "Mona", "Marge", "Homer", "Lisa");
+		OWLNamedIndividual mona = p[0], marge = p[1], homer = p[2], lisa = p[3];
+
+		relate(axioms, "KIN_200", mona, marge);
+		relate(axioms, "KIN_224", marge, lisa);
+		relate(axioms, "KIN_225", homer, lisa);
+		manager.addAxioms(fhOntology, axioms.stream());
+
+		OWLReasoner hermit = createHermitReasoner();
+		try {
+			assertTrue(hermit.isConsistent());
+			// Egg parent and sperm parent are biological parents; the child relation is the inverse
+			assertTrue(isEntailed(hermit, "KIN_200", marge, lisa));
+			assertTrue(isEntailed(hermit, "KIN_200", homer, lisa));
+			assertTrue(isEntailed(hermit, "KIN_032", lisa, marge));
+			// KIN_208 = isBiologicalMaternalGrandparentOf, KIN_209 = isBiologicalPaternalGrandparentOf
+			assertTrue(isEntailed(hermit, "KIN_208", mona, lisa));
+			assertFalse(isEntailed(hermit, "KIN_209", mona, lisa));
+			// Neither gamete term implies the mother or father term
+			assertFalse(isEntailed(hermit, "KIN_027", marge, lisa));
+			assertFalse(isEntailed(hermit, "KIN_028", homer, lisa));
+		} finally {
+			hermit.dispose();
+			reasoner.dispose();
+		}
+	}
+
+	/**
+	 * An egg provider and a different person who carried the pregnancy are two people: the egg parent term
+	 * (KIN_224) and the gestational carrier term (KIN_005) do not merge them. Two different people asserted as the
+	 * egg parent of the same child are a contradiction, because a person has exactly one egg parent.
+	 */
+	@Test
+	public void testEggParentAndGestationalCarrierAreNotMerged() {
+		Set<OWLAxiom> axioms = new HashSet<>();
+		OWLNamedIndividual[] p = addPeople(axioms, "EggParent", "Carrier", "Child");
+		OWLNamedIndividual eggParent = p[0], carrier = p[1], child = p[2];
+
+		relate(axioms, "KIN_224", eggParent, child);
+		// KIN_005 = isGestationalCarrierOf
+		relate(axioms, "KIN_005", carrier, child);
+		manager.addAxioms(fhOntology, axioms.stream());
+
+		OWLReasoner hermit = createHermitReasoner();
+		try {
+			assertTrue(hermit.isConsistent());
+		} finally {
+			hermit.dispose();
+		}
+
+		// A second, different egg parent for the same child is inconsistent
+		manager.addAxiom(fhOntology, dataFactory.getOWLObjectPropertyAssertionAxiom(getNamedObjectProperty("KIN_224"),
+			carrier, child));
+		hermit = createHermitReasoner();
+		try {
+			assertFalse(hermit.isConsistent());
+		} finally {
+			hermit.dispose();
+			reasoner.dispose();
+		}
+	}
+
 }

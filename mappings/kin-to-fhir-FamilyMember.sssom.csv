@@ -76,6 +76,8 @@ KIN:221,isStepChildOf,skos:narrowMatch,STPSON,stepson
 KIN:027,isBiologicalMotherOf,skos:closeMatch,NMTH,natural mother
 KIN:028,isBiologicalFatherOf,skos:closeMatch,NFTH,natural father
 KIN:200,isBiologicalParentOf,skos:closeMatch,NPRN,natural parent
+KIN:224,isEggParentOf,skos:broadMatch,NPRN,natural parent
+KIN:225,isSpermParentOf,skos:broadMatch,NPRN,natural parent
 KIN:004,isSpermDonorOf,skos:broadMatch,NFTH,natural father
 KIN:038,isOvumDonorOf,skos:broadMatch,NMTH,natural mother
 KIN:005,isGestationalCarrierOf,skos:closeMatch,GESTM,gestational mother
