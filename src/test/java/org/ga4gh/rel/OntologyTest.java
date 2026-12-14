@@ -41,6 +41,26 @@ class OntologyTest extends AbstractOntologyTest {
 	}
 
 	/**
+	 * KIN has one version string: a release date (YYYY-MM-DD). It is the value of owl:versionInfo and the date
+	 * segment of the version IRI. Data that cite KIN terms carry this string as the version of the code system.
+	 */
+	@Test
+	public void testVersionIsConsistent() {
+		List<String> versionInfo = fhOntology.annotations()
+			.filter(a -> a.getProperty().getIRI().toString().equals("http://www.w3.org/2002/07/owl#versionInfo"))
+			.map(a -> a.getValue().asLiteral().get().getLiteral())
+			.collect(Collectors.toList());
+		assertEquals(1, versionInfo.size());
+		String version = versionInfo.get(0);
+		assertTrue(version.matches("\\d{4}-\\d{2}-\\d{2}"), "owl:versionInfo is not a YYYY-MM-DD date: " + version);
+
+		assertTrue(fhOntology.getOntologyID().getVersionIRI().isPresent());
+		String versionIri = fhOntology.getOntologyID().getVersionIRI().get().toString();
+		assertTrue(versionIri.endsWith("/releases/" + version + "/kin.owl"),
+			"Version IRI " + versionIri + " does not carry the version " + version);
+	}
+
+	/**
 	 * This test checks that the ontology is inconsistent when an invalid family graph is created. In this case, the
 	 * following graph is created:
 	 *

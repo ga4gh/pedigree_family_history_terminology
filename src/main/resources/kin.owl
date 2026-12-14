@@ -9,9 +9,9 @@ Prefix(oboInOwl:=<http://www.geneontology.org/formats/oboInOwl#>)
 
 
 Ontology(<http://purl.org/ga4gh/kin.owl>
-<http://purl.org/ga4gh/rel/releases/2025-01-01/kin.owl>
+<http://purl.org/ga4gh/rel/releases/2026-12-14/kin.owl>
 Annotation(rdfs:comment "A family relationships ontology."^^xsd:string)
-Annotation(owl:versionInfo "v1"^^xsd:string)
+Annotation(owl:versionInfo "2026-12-14"^^xsd:string)
 
 ############################
 #   Declarations
