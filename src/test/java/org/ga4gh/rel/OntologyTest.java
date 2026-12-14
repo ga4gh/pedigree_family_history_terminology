@@ -456,7 +456,8 @@ class OntologyTest extends AbstractOntologyTest {
 		assertEquals(new TreeSet<>(Arrays.asList(
 			"KIN_013", "KIN_014", "KIN_015", "KIN_016", "KIN_017", "KIN_018", "KIN_019", "KIN_020", "KIN_021",
 			"KIN_022", "KIN_023", "KIN_024", "KIN_025", "KIN_026", "KIN_050", "KIN_052", "KIN_053", "KIN_056",
-			"KIN_057", "KIN_213", "KIN_214", "KIN_216", "KIN_217", "KIN_218", "KIN_219", "KIN_220", "KIN_221")),
+			"KIN_057", "KIN_213", "KIN_214", "KIN_216", "KIN_217", "KIN_218", "KIN_219", "KIN_220", "KIN_221",
+			"KIN_222", "KIN_223")),
 			socialLegal);
 
 		Set<String> active = getActiveObjectProperties().stream()
@@ -484,6 +485,37 @@ class OntologyTest extends AbstractOntologyTest {
 						op.getIRI().getFragment() + " is under KIN_019 but not in the social/legal subset");
 				}
 			}
+		} finally {
+			hermit.dispose();
+			reasoner.dispose();
+		}
+	}
+
+	/**
+	 * Donor conception: the donor role is a social/legal relation (KIN_222 isGameteDonorOf, with inverse KIN_223
+	 * isDonorConceivedChildOf), stated alongside the biological fact (KIN_225 isSpermParentOf). The donor role does
+	 * not imply any biological relation, and the biological relation does not imply the donor role.
+	 */
+	@Test
+	public void testGameteDonorPair() {
+		Set<OWLAxiom> axioms = new HashSet<>();
+		OWLNamedIndividual[] p = addPeople(axioms, "Donor", "Child", "OtherChild");
+		OWLNamedIndividual donor = p[0], child = p[1], otherChild = p[2];
+
+		relate(axioms, "KIN_222", donor, child);
+		relate(axioms, "KIN_225", donor, child);
+		relate(axioms, "KIN_225", donor, otherChild);
+		manager.addAxioms(fhOntology, axioms.stream());
+
+		OWLReasoner hermit = createHermitReasoner();
+		try {
+			assertTrue(hermit.isConsistent());
+			assertTrue(isEntailed(hermit, "KIN_223", child, donor));
+			assertTrue(isEntailed(hermit, "KIN_019", donor, child));
+			assertFalse(isEntailed(hermit, "KIN_222", child, donor));
+			// Being a sperm parent does not make someone a donor
+			assertFalse(isEntailed(hermit, "KIN_222", donor, otherChild));
+			assertFalse(isEntailed(hermit, "KIN_019", donor, otherChild));
 		} finally {
 			hermit.dispose();
 			reasoner.dispose();

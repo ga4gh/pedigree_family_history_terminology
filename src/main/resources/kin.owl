@@ -92,6 +92,8 @@ Declaration(ObjectProperty(<http://purl.org/ga4gh/kin.owl#KIN_220>))
 Declaration(ObjectProperty(<http://purl.org/ga4gh/kin.owl#KIN_221>))
 
 # Terms added after KIN_221
+Declaration(ObjectProperty(<http://purl.org/ga4gh/kin.owl#KIN_222>))
+Declaration(ObjectProperty(<http://purl.org/ga4gh/kin.owl#KIN_223>))
 Declaration(ObjectProperty(<http://purl.org/ga4gh/kin.owl#KIN_224>))
 Declaration(ObjectProperty(<http://purl.org/ga4gh/kin.owl#KIN_225>))
 
@@ -461,6 +463,23 @@ AnnotationAssertion(rdfs:label <http://purl.org/ga4gh/kin.owl#KIN_221> "isStepCh
 AnnotationAssertion(oboInOwl:inSubset <http://purl.org/ga4gh/kin.owl#KIN_221> <http://purl.org/ga4gh/kin.owl#pedigree_social_legal_relationship>)
 AnnotationAssertion(<http://www.w3.org/2004/02/skos/core#definition> <http://purl.org/ga4gh/kin.owl#KIN_221> "A relation between a person and the partner of that person's biological or adoptive parent, where the partner is not that person's own biological or adoptive parent."@en)
 SubObjectPropertyOf(<http://purl.org/ga4gh/kin.owl#KIN_221> <http://purl.org/ga4gh/kin.owl#KIN_019>)
+
+# Object Property: KIN_222 (isGameteDonorOf)
+
+AnnotationAssertion(rdfs:label <http://purl.org/ga4gh/kin.owl#KIN_222> "isGameteDonorOf"@en)
+AnnotationAssertion(oboInOwl:inSubset <http://purl.org/ga4gh/kin.owl#KIN_222> <http://purl.org/ga4gh/kin.owl#pedigree_social_legal_relationship>)
+AnnotationAssertion(<http://www.w3.org/2004/02/skos/core#definition> <http://purl.org/ga4gh/kin.owl#KIN_222> "A social or legal relation between a person who provided the egg or the sperm for another person's conception, without the intent to parent, and the resulting child. It states the donor role only: which gamete was provided is a biological fact, stated with KIN_224 (isEggParentOf) or KIN_225 (isSpermParentOf). It does not apply to mitochondrial donation (KIN_029)."@en)
+AnnotationAssertion(rdfs:comment <http://purl.org/ga4gh/kin.owl#KIN_222> "Proposed, under review."@en)
+SubObjectPropertyOf(<http://purl.org/ga4gh/kin.owl#KIN_222> <http://purl.org/ga4gh/kin.owl#KIN_019>)
+InverseObjectProperties(<http://purl.org/ga4gh/kin.owl#KIN_222> <http://purl.org/ga4gh/kin.owl#KIN_223>)
+
+# Object Property: KIN_223 (isDonorConceivedChildOf)  [inverse of KIN_222]
+
+AnnotationAssertion(rdfs:label <http://purl.org/ga4gh/kin.owl#KIN_223> "isDonorConceivedChildOf"@en)
+AnnotationAssertion(oboInOwl:inSubset <http://purl.org/ga4gh/kin.owl#KIN_223> <http://purl.org/ga4gh/kin.owl#pedigree_social_legal_relationship>)
+AnnotationAssertion(<http://www.w3.org/2004/02/skos/core#definition> <http://purl.org/ga4gh/kin.owl#KIN_223> "A social or legal relation between a person conceived from a donated egg or donated sperm and the person who provided that gamete without the intent to parent."@en)
+AnnotationAssertion(rdfs:comment <http://purl.org/ga4gh/kin.owl#KIN_223> "Proposed, under review."@en)
+SubObjectPropertyOf(<http://purl.org/ga4gh/kin.owl#KIN_223> <http://purl.org/ga4gh/kin.owl#KIN_019>)
 
 # Object Property: KIN_024 (isSiblingFigureOf)
 
