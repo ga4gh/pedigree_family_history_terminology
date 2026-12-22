@@ -30,9 +30,9 @@ KIN:214,isSocialLegalPaternalParentalSiblingOf,skos:narrowMatch,PUNCLE,paternal 
 KIN:216,isSocialLegalNiblingOf,skos:narrowMatch,NEPHEW,nephew
 KIN:216,isSocialLegalNiblingOf,skos:narrowMatch,NIECE,niece
 KIN:216,isSocialLegalNiblingOf,skos:closeMatch,NIENEPH,niece/nephew
-KIN:014,isBiologicalCousinOf,skos:exactMatch,COUSN,cousin
-KIN:015,isBiologicalMaternalCousinOf,skos:exactMatch,MCOUSN,maternal cousin
-KIN:016,isBiologicalPaternalCousinOf,skos:exactMatch,PCOUSN,paternal cousin
+KIN:014,isBiologicalCousinOf,skos:broadMatch,COUSN,cousin
+KIN:015,isBiologicalMaternalCousinOf,skos:broadMatch,MCOUSN,maternal cousin
+KIN:016,isBiologicalPaternalCousinOf,skos:broadMatch,PCOUSN,paternal cousin
 KIN:227,isSocialLegalCousinOf,skos:broadMatch,COUSN,cousin
 KIN:228,isSocialLegalMaternalCousinOf,skos:broadMatch,MCOUSN,maternal cousin
 KIN:229,isSocialLegalPaternalCousinOf,skos:broadMatch,PCOUSN,paternal cousin
