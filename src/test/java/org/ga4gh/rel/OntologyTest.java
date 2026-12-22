@@ -623,6 +623,61 @@ class OntologyTest extends AbstractOntologyTest {
 	}
 
 	/**
+	 * When two sources name different identifiers as the mother of one child, what the reasoner concludes depends
+	 * on whether the identifiers are known to be different people (see "When sources disagree about a parent" in the
+	 * README).
+	 *
+	 * OWL does not assume that two identifiers mean two people. A person has one egg parent, so without a statement
+	 * that the two identifiers differ, the reasoner concludes that they are the same person, joins what is known
+	 * about them, and reports no conflict. Once the individuals are declared different, the second claim is an
+	 * inconsistency.
+	 *
+	 * SourceA_Mother -> biological mother -> Child
+	 * SourceB_Mother -> biological mother -> Child
+	 * SourceA_Mother -> partner -> Partner
+	 */
+	@Test
+	public void testConflictingParentClaims() {
+		OWLClass person = getNamedClass("KIN_998");
+		OWLNamedIndividual motherA = getNamedIndividual("SourceA_Mother");
+		OWLNamedIndividual motherB = getNamedIndividual("SourceB_Mother");
+		OWLNamedIndividual partner = getNamedIndividual("Partner");
+		OWLNamedIndividual child = getNamedIndividual("Child");
+
+		// Nothing says that the four identifiers are four people
+		Set<OWLAxiom> axioms = new HashSet<>();
+		for (OWLNamedIndividual i : Arrays.asList(motherA, motherB, partner, child)) {
+			axioms.add(dataFactory.getOWLClassAssertionAxiom(person, i));
+		}
+		// KIN_027 = isBiologicalMotherOf, KIN_026 = isPartnerOf
+		relate(axioms, "KIN_027", motherA, child);
+		relate(axioms, "KIN_027", motherB, child);
+		relate(axioms, "KIN_026", motherA, partner);
+		manager.addAxioms(fhOntology, axioms.stream());
+
+		OWLReasoner hermit = createHermitReasoner();
+		try {
+			// No conflict is reported: the two identifiers are merged into one person
+			assertTrue(hermit.isConsistent());
+			assertTrue(hermit.isEntailed(dataFactory.getOWLSameIndividualAxiom(motherA, motherB)));
+			// ... and what is known about one is now known about the other
+			assertTrue(isEntailed(hermit, "KIN_026", motherB, partner));
+		} finally {
+			hermit.dispose();
+		}
+
+		// State that the individuals are different people: the second claim is now an inconsistency
+		manager.addAxiom(fhOntology, dataFactory.getOWLDifferentIndividualsAxiom(motherA, motherB, partner, child));
+		hermit = createHermitReasoner();
+		try {
+			assertFalse(hermit.isConsistent());
+		} finally {
+			hermit.dispose();
+			reasoner.dispose();
+		}
+	}
+
+	/**
 	 * Returns the identifiers of the terms tagged (oboInOwl:inSubset) with the given Pedigree subset.
 	 */
 	private Set<String> getSubsetMembers(String subsetId) {
