@@ -28,6 +28,10 @@ The project contains these parts:
 
 The KIN ontology contains mostly object properties that represent the family relations in a pedigree. No individuals are included in the core ontology and when individuals are required, to implement a test, for example, these are created programmatically and discarded after the test has finished.
 
+### What a term says about how a relationship is known
+
+A KIN term names the kind of relationship. It does not say how the relationship is known. "Biological" means that the source reports the relationship as biological: `isBiologicalCousinOf` says that two people are reported to be biological cousins, not that anyone has confirmed it by genetic testing. How a relationship is known, and what to do when a report and a test result disagree, are questions for the data model that uses KIN, such as the GA4GH Pedigree model.
+
 ### Direction of terms
 
 Every active object property is exactly one of:
