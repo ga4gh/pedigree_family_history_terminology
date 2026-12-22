@@ -1,7 +1,7 @@
 {
   "resourceType": "CodeSystem",
   "url": "http://purl.org/ga4gh/kin.fhir",
-  "version": "20210805",
+  "version": "20261214",
   "name": "FamilyHistoryRelationsOntology",
   "title": "Family History Relations Ontology",
   "status": "draft",
@@ -12,7 +12,7 @@
   "compositional": false,
   "versionNeeded": false,
   "content": "complete",
-  "count": 49,
+  "count": 72,
   "filter": [ {
     "code": "root",
     "operator": [ "=" ],
@@ -233,22 +233,6 @@
       "valueBoolean": false
     } ]
   }, {
-    "code": "KIN:004",
-    "display": "isSpermDonorOf",
-    "property": [ {
-      "code": "imported",
-      "valueBoolean": false
-    }, {
-      "code": "parent",
-      "valueCode": "KIN:003"
-    }, {
-      "code": "root",
-      "valueBoolean": false
-    }, {
-      "code": "deprecated",
-      "valueBoolean": false
-    } ]
-  }, {
     "code": "KIN:005",
     "display": "isGestationalCarrierOf",
     "property": [ {
@@ -256,26 +240,7 @@
       "valueBoolean": false
     }, {
       "code": "parent",
-      "valueCode": "KIN:001"
-    }, {
-      "code": "root",
-      "valueBoolean": false
-    }, {
-      "code": "deprecated",
-      "valueBoolean": false
-    } ]
-  }, {
-    "code": "KIN:006",
-    "display": "isSurrogateOvumDonorOf",
-    "property": [ {
-      "code": "imported",
-      "valueBoolean": false
-    }, {
-      "code": "parent",
-      "valueCode": "KIN:038"
-    }, {
-      "code": "parent",
-      "valueCode": "KIN:005"
+      "valueCode": "KIN:002"
     }, {
       "code": "root",
       "valueBoolean": false
@@ -301,7 +266,7 @@
     } ]
   }, {
     "code": "KIN:008",
-    "display": "isFullsiblingOf",
+    "display": "isFullSiblingOf",
     "property": [ {
       "code": "imported",
       "valueBoolean": false
@@ -317,10 +282,29 @@
     } ]
   }, {
     "code": "KIN:009",
-    "display": "isTwinOf",
+    "display": "isMultipleBirthSiblingOf",
     "property": [ {
       "code": "imported",
       "valueBoolean": false
+    }, {
+      "code": "parent",
+      "valueCode": "KIN:002"
+    }, {
+      "code": "root",
+      "valueBoolean": false
+    }, {
+      "code": "deprecated",
+      "valueBoolean": false
+    } ]
+  }, {
+    "code": "KIN:010",
+    "display": "isMonozygoticMultipleBirthSiblingOf",
+    "property": [ {
+      "code": "imported",
+      "valueBoolean": false
+    }, {
+      "code": "parent",
+      "valueCode": "KIN:009"
     }, {
       "code": "parent",
       "valueCode": "KIN:008"
@@ -332,24 +316,8 @@
       "valueBoolean": false
     } ]
   }, {
-    "code": "KIN:010",
-    "display": "isMonozygoticTwinOf",
-    "property": [ {
-      "code": "imported",
-      "valueBoolean": false
-    }, {
-      "code": "parent",
-      "valueCode": "KIN:009"
-    }, {
-      "code": "root",
-      "valueBoolean": false
-    }, {
-      "code": "deprecated",
-      "valueBoolean": false
-    } ]
-  }, {
     "code": "KIN:011",
-    "display": "isPolyzygoticTwinOf",
+    "display": "isPolyzygoticMultipleBirthSiblingOf",
     "property": [ {
       "code": "imported",
       "valueBoolean": false
@@ -381,13 +349,13 @@
     } ]
   }, {
     "code": "KIN:013",
-    "display": "isParentalSiblingOf",
+    "display": "isSocialLegalParentalSiblingOf",
     "property": [ {
       "code": "imported",
       "valueBoolean": false
     }, {
       "code": "parent",
-      "valueCode": "KIN:002"
+      "valueCode": "KIN:019"
     }, {
       "code": "root",
       "valueBoolean": false
@@ -397,13 +365,13 @@
     } ]
   }, {
     "code": "KIN:014",
-    "display": "isCousinOf",
+    "display": "isSocialLegalCousinOf",
     "property": [ {
       "code": "imported",
       "valueBoolean": false
     }, {
       "code": "parent",
-      "valueCode": "KIN:002"
+      "valueCode": "KIN:019"
     }, {
       "code": "root",
       "valueBoolean": false
@@ -413,7 +381,7 @@
     } ]
   }, {
     "code": "KIN:015",
-    "display": "isMaternalCousinOf",
+    "display": "isSocialLegalMaternalCousinOf",
     "property": [ {
       "code": "imported",
       "valueBoolean": false
@@ -429,7 +397,7 @@
     } ]
   }, {
     "code": "KIN:016",
-    "display": "isPaternalCousinOf",
+    "display": "isSocialLegalPaternalCousinOf",
     "property": [ {
       "code": "imported",
       "valueBoolean": false
@@ -445,13 +413,13 @@
     } ]
   }, {
     "code": "KIN:017",
-    "display": "isGrandparentOf",
+    "display": "isSocialLegalGrandparentOf",
     "property": [ {
       "code": "imported",
       "valueBoolean": false
     }, {
       "code": "parent",
-      "valueCode": "KIN:002"
+      "valueCode": "KIN:019"
     }, {
       "code": "root",
       "valueBoolean": false
@@ -461,13 +429,13 @@
     } ]
   }, {
     "code": "KIN:018",
-    "display": "isGreatGrandparentOf",
+    "display": "isSocialLegalGreatGrandparentOf",
     "property": [ {
       "code": "imported",
       "valueBoolean": false
     }, {
       "code": "parent",
-      "valueCode": "KIN:002"
+      "valueCode": "KIN:019"
     }, {
       "code": "root",
       "valueBoolean": false
@@ -611,7 +579,7 @@
       "valueBoolean": false
     }, {
       "code": "parent",
-      "valueCode": "KIN:003"
+      "valueCode": "KIN:224"
     }, {
       "code": "root",
       "valueBoolean": false
@@ -627,7 +595,7 @@
       "valueBoolean": false
     }, {
       "code": "parent",
-      "valueCode": "KIN:003"
+      "valueCode": "KIN:225"
     }, {
       "code": "root",
       "valueBoolean": false
@@ -643,42 +611,7 @@
       "valueBoolean": false
     }, {
       "code": "parent",
-      "valueCode": "KIN:001"
-    }, {
-      "code": "root",
-      "valueBoolean": false
-    }, {
-      "code": "deprecated",
-      "valueBoolean": false
-    } ]
-  }, {
-    "code": "KIN:030",
-    "display": "isConsanguineousPartnerOf",
-    "property": [ {
-      "code": "imported",
-      "valueBoolean": false
-    }, {
-      "code": "parent",
       "valueCode": "KIN:002"
-    }, {
-      "code": "parent",
-      "valueCode": "KIN:026"
-    }, {
-      "code": "root",
-      "valueBoolean": false
-    }, {
-      "code": "deprecated",
-      "valueBoolean": false
-    } ]
-  }, {
-    "code": "KIN:031",
-    "display": "hasSex",
-    "property": [ {
-      "code": "imported",
-      "valueBoolean": false
-    }, {
-      "code": "parent",
-      "valueCode": "topObjectProperty"
     }, {
       "code": "root",
       "valueBoolean": false
@@ -704,55 +637,7 @@
     } ]
   }, {
     "code": "KIN:036",
-    "display": "isGrandchildOf",
-    "property": [ {
-      "code": "imported",
-      "valueBoolean": false
-    }, {
-      "code": "parent",
-      "valueCode": "KIN:002"
-    }, {
-      "code": "root",
-      "valueBoolean": false
-    }, {
-      "code": "deprecated",
-      "valueBoolean": false
-    } ]
-  }, {
-    "code": "KIN:038",
-    "display": "isOvumDonorOf",
-    "property": [ {
-      "code": "imported",
-      "valueBoolean": false
-    }, {
-      "code": "parent",
-      "valueCode": "KIN:003"
-    }, {
-      "code": "root",
-      "valueBoolean": false
-    }, {
-      "code": "deprecated",
-      "valueBoolean": false
-    } ]
-  }, {
-    "code": "KIN:039",
-    "display": "hasGestationalCarrier",
-    "property": [ {
-      "code": "imported",
-      "valueBoolean": false
-    }, {
-      "code": "parent",
-      "valueCode": "KIN:001"
-    }, {
-      "code": "root",
-      "valueBoolean": false
-    }, {
-      "code": "deprecated",
-      "valueBoolean": false
-    } ]
-  }, {
-    "code": "KIN:046",
-    "display": "hasParentalSibling",
+    "display": "isBiologicalGrandchildOf",
     "property": [ {
       "code": "imported",
       "valueBoolean": false
@@ -768,7 +653,7 @@
     } ]
   }, {
     "code": "KIN:047",
-    "display": "isGreatGrandchildOf",
+    "display": "isBiologicalGreatGrandchildOf",
     "property": [ {
       "code": "imported",
       "valueBoolean": false
@@ -799,17 +684,494 @@
       "valueBoolean": false
     } ]
   }, {
-    "code": "KIN:051",
-    "display": "isSeparatedConsanguineousPartnerOf",
+    "code": "KIN:052",
+    "display": "isSocialLegalMaternalGrandparentOf",
     "property": [ {
       "code": "imported",
       "valueBoolean": false
     }, {
       "code": "parent",
-      "valueCode": "KIN:050"
+      "valueCode": "KIN:017"
+    }, {
+      "code": "root",
+      "valueBoolean": false
+    }, {
+      "code": "deprecated",
+      "valueBoolean": false
+    } ]
+  }, {
+    "code": "KIN:053",
+    "display": "isSocialLegalPaternalGrandparentOf",
+    "property": [ {
+      "code": "imported",
+      "valueBoolean": false
+    }, {
+      "code": "parent",
+      "valueCode": "KIN:017"
+    }, {
+      "code": "root",
+      "valueBoolean": false
+    }, {
+      "code": "deprecated",
+      "valueBoolean": false
+    } ]
+  }, {
+    "code": "KIN:054",
+    "display": "isMaternalHalfSiblingOf",
+    "property": [ {
+      "code": "imported",
+      "valueBoolean": false
+    }, {
+      "code": "parent",
+      "valueCode": "KIN:012"
+    }, {
+      "code": "root",
+      "valueBoolean": false
+    }, {
+      "code": "deprecated",
+      "valueBoolean": false
+    } ]
+  }, {
+    "code": "KIN:055",
+    "display": "isPaternalHalfSiblingOf",
+    "property": [ {
+      "code": "imported",
+      "valueBoolean": false
+    }, {
+      "code": "parent",
+      "valueCode": "KIN:012"
+    }, {
+      "code": "root",
+      "valueBoolean": false
+    }, {
+      "code": "deprecated",
+      "valueBoolean": false
+    } ]
+  }, {
+    "code": "KIN:056",
+    "display": "isMaternalStepSiblingOf",
+    "property": [ {
+      "code": "imported",
+      "valueBoolean": false
+    }, {
+      "code": "parent",
+      "valueCode": "KIN:025"
+    }, {
+      "code": "root",
+      "valueBoolean": false
+    }, {
+      "code": "deprecated",
+      "valueBoolean": false
+    } ]
+  }, {
+    "code": "KIN:057",
+    "display": "isPaternalStepSiblingOf",
+    "property": [ {
+      "code": "imported",
+      "valueBoolean": false
+    }, {
+      "code": "parent",
+      "valueCode": "KIN:025"
+    }, {
+      "code": "root",
+      "valueBoolean": false
+    }, {
+      "code": "deprecated",
+      "valueBoolean": false
+    } ]
+  }, {
+    "code": "KIN:201",
+    "display": "isBiologicalParentalSiblingOf",
+    "property": [ {
+      "code": "imported",
+      "valueBoolean": false
     }, {
       "code": "parent",
       "valueCode": "KIN:002"
+    }, {
+      "code": "root",
+      "valueBoolean": false
+    }, {
+      "code": "deprecated",
+      "valueBoolean": false
+    } ]
+  }, {
+    "code": "KIN:202",
+    "display": "isBiologicalMaternalParentalSiblingOf",
+    "property": [ {
+      "code": "imported",
+      "valueBoolean": false
+    }, {
+      "code": "parent",
+      "valueCode": "KIN:201"
+    }, {
+      "code": "root",
+      "valueBoolean": false
+    }, {
+      "code": "deprecated",
+      "valueBoolean": false
+    } ]
+  }, {
+    "code": "KIN:203",
+    "display": "isBiologicalPaternalParentalSiblingOf",
+    "property": [ {
+      "code": "imported",
+      "valueBoolean": false
+    }, {
+      "code": "parent",
+      "valueCode": "KIN:201"
+    }, {
+      "code": "root",
+      "valueBoolean": false
+    }, {
+      "code": "deprecated",
+      "valueBoolean": false
+    } ]
+  }, {
+    "code": "KIN:204",
+    "display": "isBiologicalCousinOf",
+    "property": [ {
+      "code": "imported",
+      "valueBoolean": false
+    }, {
+      "code": "parent",
+      "valueCode": "KIN:002"
+    }, {
+      "code": "root",
+      "valueBoolean": false
+    }, {
+      "code": "deprecated",
+      "valueBoolean": false
+    } ]
+  }, {
+    "code": "KIN:205",
+    "display": "isBiologicalMaternalCousinOf",
+    "property": [ {
+      "code": "imported",
+      "valueBoolean": false
+    }, {
+      "code": "parent",
+      "valueCode": "KIN:204"
+    }, {
+      "code": "root",
+      "valueBoolean": false
+    }, {
+      "code": "deprecated",
+      "valueBoolean": false
+    } ]
+  }, {
+    "code": "KIN:206",
+    "display": "isBiologicalPaternalCousinOf",
+    "property": [ {
+      "code": "imported",
+      "valueBoolean": false
+    }, {
+      "code": "parent",
+      "valueCode": "KIN:204"
+    }, {
+      "code": "root",
+      "valueBoolean": false
+    }, {
+      "code": "deprecated",
+      "valueBoolean": false
+    } ]
+  }, {
+    "code": "KIN:207",
+    "display": "isBiologicalGrandparentOf",
+    "property": [ {
+      "code": "imported",
+      "valueBoolean": false
+    }, {
+      "code": "parent",
+      "valueCode": "KIN:002"
+    }, {
+      "code": "root",
+      "valueBoolean": false
+    }, {
+      "code": "deprecated",
+      "valueBoolean": false
+    } ]
+  }, {
+    "code": "KIN:208",
+    "display": "isBiologicalMaternalGrandparentOf",
+    "property": [ {
+      "code": "imported",
+      "valueBoolean": false
+    }, {
+      "code": "parent",
+      "valueCode": "KIN:207"
+    }, {
+      "code": "root",
+      "valueBoolean": false
+    }, {
+      "code": "deprecated",
+      "valueBoolean": false
+    } ]
+  }, {
+    "code": "KIN:209",
+    "display": "isBiologicalPaternalGrandparentOf",
+    "property": [ {
+      "code": "imported",
+      "valueBoolean": false
+    }, {
+      "code": "parent",
+      "valueCode": "KIN:207"
+    }, {
+      "code": "root",
+      "valueBoolean": false
+    }, {
+      "code": "deprecated",
+      "valueBoolean": false
+    } ]
+  }, {
+    "code": "KIN:210",
+    "display": "isBiologicalGreatGrandparentOf",
+    "property": [ {
+      "code": "imported",
+      "valueBoolean": false
+    }, {
+      "code": "parent",
+      "valueCode": "KIN:002"
+    }, {
+      "code": "root",
+      "valueBoolean": false
+    }, {
+      "code": "deprecated",
+      "valueBoolean": false
+    } ]
+  }, {
+    "code": "KIN:211",
+    "display": "isBiologicalMaternalGreatGrandparentOf",
+    "property": [ {
+      "code": "imported",
+      "valueBoolean": false
+    }, {
+      "code": "parent",
+      "valueCode": "KIN:210"
+    }, {
+      "code": "root",
+      "valueBoolean": false
+    }, {
+      "code": "deprecated",
+      "valueBoolean": false
+    } ]
+  }, {
+    "code": "KIN:212",
+    "display": "isBiologicalPaternalGreatGrandparentOf",
+    "property": [ {
+      "code": "imported",
+      "valueBoolean": false
+    }, {
+      "code": "parent",
+      "valueCode": "KIN:210"
+    }, {
+      "code": "root",
+      "valueBoolean": false
+    }, {
+      "code": "deprecated",
+      "valueBoolean": false
+    } ]
+  }, {
+    "code": "KIN:213",
+    "display": "isSocialLegalMaternalParentalSiblingOf",
+    "property": [ {
+      "code": "imported",
+      "valueBoolean": false
+    }, {
+      "code": "parent",
+      "valueCode": "KIN:013"
+    }, {
+      "code": "root",
+      "valueBoolean": false
+    }, {
+      "code": "deprecated",
+      "valueBoolean": false
+    } ]
+  }, {
+    "code": "KIN:214",
+    "display": "isSocialLegalPaternalParentalSiblingOf",
+    "property": [ {
+      "code": "imported",
+      "valueBoolean": false
+    }, {
+      "code": "parent",
+      "valueCode": "KIN:013"
+    }, {
+      "code": "root",
+      "valueBoolean": false
+    }, {
+      "code": "deprecated",
+      "valueBoolean": false
+    } ]
+  }, {
+    "code": "KIN:215",
+    "display": "isBiologicalNiblingOf",
+    "property": [ {
+      "code": "imported",
+      "valueBoolean": false
+    }, {
+      "code": "parent",
+      "valueCode": "KIN:002"
+    }, {
+      "code": "root",
+      "valueBoolean": false
+    }, {
+      "code": "deprecated",
+      "valueBoolean": false
+    } ]
+  }, {
+    "code": "KIN:216",
+    "display": "isSocialLegalNiblingOf",
+    "property": [ {
+      "code": "imported",
+      "valueBoolean": false
+    }, {
+      "code": "parent",
+      "valueCode": "KIN:019"
+    }, {
+      "code": "root",
+      "valueBoolean": false
+    }, {
+      "code": "deprecated",
+      "valueBoolean": false
+    } ]
+  }, {
+    "code": "KIN:217",
+    "display": "isSocialLegalGrandchildOf",
+    "property": [ {
+      "code": "imported",
+      "valueBoolean": false
+    }, {
+      "code": "parent",
+      "valueCode": "KIN:019"
+    }, {
+      "code": "root",
+      "valueBoolean": false
+    }, {
+      "code": "deprecated",
+      "valueBoolean": false
+    } ]
+  }, {
+    "code": "KIN:218",
+    "display": "isSocialLegalGreatGrandchildOf",
+    "property": [ {
+      "code": "imported",
+      "valueBoolean": false
+    }, {
+      "code": "parent",
+      "valueCode": "KIN:019"
+    }, {
+      "code": "root",
+      "valueBoolean": false
+    }, {
+      "code": "deprecated",
+      "valueBoolean": false
+    } ]
+  }, {
+    "code": "KIN:219",
+    "display": "isAdoptedChildOf",
+    "property": [ {
+      "code": "imported",
+      "valueBoolean": false
+    }, {
+      "code": "parent",
+      "valueCode": "KIN:019"
+    }, {
+      "code": "root",
+      "valueBoolean": false
+    }, {
+      "code": "deprecated",
+      "valueBoolean": false
+    } ]
+  }, {
+    "code": "KIN:220",
+    "display": "isFosterChildOf",
+    "property": [ {
+      "code": "imported",
+      "valueBoolean": false
+    }, {
+      "code": "parent",
+      "valueCode": "KIN:019"
+    }, {
+      "code": "root",
+      "valueBoolean": false
+    }, {
+      "code": "deprecated",
+      "valueBoolean": false
+    } ]
+  }, {
+    "code": "KIN:221",
+    "display": "isStepChildOf",
+    "property": [ {
+      "code": "imported",
+      "valueBoolean": false
+    }, {
+      "code": "parent",
+      "valueCode": "KIN:019"
+    }, {
+      "code": "root",
+      "valueBoolean": false
+    }, {
+      "code": "deprecated",
+      "valueBoolean": false
+    } ]
+  }, {
+    "code": "KIN:222",
+    "display": "isGameteDonorOf",
+    "property": [ {
+      "code": "imported",
+      "valueBoolean": false
+    }, {
+      "code": "parent",
+      "valueCode": "KIN:019"
+    }, {
+      "code": "root",
+      "valueBoolean": false
+    }, {
+      "code": "deprecated",
+      "valueBoolean": false
+    } ]
+  }, {
+    "code": "KIN:223",
+    "display": "isDonorConceivedChildOf",
+    "property": [ {
+      "code": "imported",
+      "valueBoolean": false
+    }, {
+      "code": "parent",
+      "valueCode": "KIN:019"
+    }, {
+      "code": "root",
+      "valueBoolean": false
+    }, {
+      "code": "deprecated",
+      "valueBoolean": false
+    } ]
+  }, {
+    "code": "KIN:224",
+    "display": "isEggParentOf",
+    "property": [ {
+      "code": "imported",
+      "valueBoolean": false
+    }, {
+      "code": "parent",
+      "valueCode": "KIN:003"
+    }, {
+      "code": "root",
+      "valueBoolean": false
+    }, {
+      "code": "deprecated",
+      "valueBoolean": false
+    } ]
+  }, {
+    "code": "KIN:225",
+    "display": "isSpermParentOf",
+    "property": [ {
+      "code": "imported",
+      "valueBoolean": false
+    }, {
+      "code": "parent",
+      "valueCode": "KIN:003"
     }, {
       "code": "root",
       "valueBoolean": false
