@@ -210,8 +210,8 @@ class OntologyTest extends AbstractOntologyTest {
 			// Get instances of people
 			NodeSet<OWLNamedIndividual> individuals = reasoner.getInstances(person, true);
 			abe = getNamedIndividual("Abe", individuals);
-			// KIN_207 = isBiologicalGrandparentOf (replaces deprecated KIN_017 isGrandparentOf, now isSocialLegalGrandparentOf)
-			OWLObjectProperty op = getNamedObjectProperty("KIN_207");
+			// KIN_017 = isBiologicalGrandparentOf (labelled isGrandparentOf before v1; KIN_230 is the social/legal term)
+			OWLObjectProperty op = getNamedObjectProperty("KIN_017");
 			NodeSet<OWLNamedIndividual> values = getObjectPropertyValues(abe, op);
 
 			// Verify that the reasoner has inferred the grandparent relation between Bart and Abe
@@ -250,7 +250,7 @@ class OntologyTest extends AbstractOntologyTest {
 	/**
 	 * Creates a HermiT reasoner over the ontology in its current state. The entailment tests below use HermiT because
 	 * JFact does not return every entailed relation for properties that take part in property chains (for example, it
-	 * does not derive the parent term KIN_207 from an asserted KIN_208).
+	 * does not derive the parent term KIN_017 from an asserted KIN_052).
 	 */
 	private OWLReasoner createHermitReasoner() {
 		return new org.semanticweb.HermiT.ReasonerFactory().createReasoner(fhOntology);
@@ -320,16 +320,16 @@ class OntologyTest extends AbstractOntologyTest {
 		OWLNamedIndividual[] p = addPeople(axioms, "A", "B");
 		OWLNamedIndividual a = p[0], b = p[1];
 
-		// KIN_205 = isBiologicalMaternalCousinOf, KIN_204 = isBiologicalCousinOf
-		relate(axioms, "KIN_205", a, b);
+		// KIN_015 = isBiologicalMaternalCousinOf, KIN_014 = isBiologicalCousinOf
+		relate(axioms, "KIN_015", a, b);
 		manager.addAxioms(fhOntology, axioms.stream());
 
 		OWLReasoner hermit = createHermitReasoner();
 		try {
 			assertTrue(hermit.isConsistent());
-			assertFalse(isEntailed(hermit, "KIN_205", b, a));
-			assertTrue(isEntailed(hermit, "KIN_204", a, b));
-			assertTrue(isEntailed(hermit, "KIN_204", b, a));
+			assertFalse(isEntailed(hermit, "KIN_015", b, a));
+			assertTrue(isEntailed(hermit, "KIN_014", a, b));
+			assertTrue(isEntailed(hermit, "KIN_014", b, a));
 		} finally {
 			hermit.dispose();
 			reasoner.dispose();
@@ -362,9 +362,9 @@ class OntologyTest extends AbstractOntologyTest {
 			assertTrue(isEntailed(hermit, "KIN_003", marge, lisa));
 			assertTrue(isEntailed(hermit, "KIN_003", homer, lisa));
 			assertTrue(isEntailed(hermit, "KIN_032", lisa, marge));
-			// KIN_208 = isBiologicalMaternalGrandparentOf, KIN_209 = isBiologicalPaternalGrandparentOf
-			assertTrue(isEntailed(hermit, "KIN_208", mona, lisa));
-			assertFalse(isEntailed(hermit, "KIN_209", mona, lisa));
+			// KIN_052 = isBiologicalMaternalGrandparentOf, KIN_053 = isBiologicalPaternalGrandparentOf
+			assertTrue(isEntailed(hermit, "KIN_052", mona, lisa));
+			assertFalse(isEntailed(hermit, "KIN_053", mona, lisa));
 			// Neither gamete term implies the mother or father term
 			assertFalse(isEntailed(hermit, "KIN_027", marge, lisa));
 			assertFalse(isEntailed(hermit, "KIN_028", homer, lisa));
@@ -478,7 +478,7 @@ class OntologyTest extends AbstractOntologyTest {
 	}
 
 	/**
-	 * A biological sibling of a biological parent is a parental sibling (KIN_201), and the child is that person's
+	 * A biological sibling of a biological parent is a parental sibling (KIN_013), and the child is that person's
 	 * nibling (KIN_215). Full siblings are not inferred to be each other's cousins.
 	 *
 	 * Herb -> full sibling -> Homer
@@ -500,17 +500,77 @@ class OntologyTest extends AbstractOntologyTest {
 		OWLReasoner hermit = createHermitReasoner();
 		try {
 			assertTrue(hermit.isConsistent());
-			assertTrue(isEntailed(hermit, "KIN_201", herb, bart));
+			assertTrue(isEntailed(hermit, "KIN_013", herb, bart));
 			assertTrue(isEntailed(hermit, "KIN_215", bart, herb));
-			// KIN_204 = isBiologicalCousinOf
-			assertTrue(isEntailed(hermit, "KIN_204", bart, cousin));
-			assertTrue(isEntailed(hermit, "KIN_204", cousin, lisa));
-			assertFalse(isEntailed(hermit, "KIN_204", bart, lisa));
-			assertFalse(isEntailed(hermit, "KIN_201", homer, bart));
+			// KIN_014 = isBiologicalCousinOf
+			assertTrue(isEntailed(hermit, "KIN_014", bart, cousin));
+			assertTrue(isEntailed(hermit, "KIN_014", cousin, lisa));
+			assertFalse(isEntailed(hermit, "KIN_014", bart, lisa));
+			assertFalse(isEntailed(hermit, "KIN_013", homer, bart));
 			assertFalse(isEntailed(hermit, "KIN_008", homer, homer));
 		} finally {
 			hermit.dispose();
 			reasoner.dispose();
+		}
+	}
+
+	/**
+	 * No identifier released before v1 changes branch in v1. Earlier drafts reused eight released biological
+	 * identifiers for social/legal terms; that was undone before release. Each of the eight is under KIN_002
+	 * (isBiologicalRelativeOf), keeps its pre-v1 label as an alternative label, and has a social/legal counterpart
+	 * with a new identifier under KIN_019 (isSocialLegalRelativeOf). The draft identifiers that briefly carried the
+	 * biological meaning are withdrawn and must not come back.
+	 */
+	@Test
+	public void testRestoredIdentifiersAreBiological() {
+		// restored identifier, pre-v1 label, social/legal counterpart
+		String[][] restored = {
+			{"KIN_013", "isParentalSiblingOf", "KIN_226"},
+			{"KIN_014", "isCousinOf", "KIN_227"},
+			{"KIN_015", "isMaternalCousinOf", "KIN_228"},
+			{"KIN_016", "isPaternalCousinOf", "KIN_229"},
+			{"KIN_017", "isGrandparentOf", "KIN_230"},
+			{"KIN_018", "isGreatGrandparentOf", "KIN_231"},
+			{"KIN_052", "isMaternalGrandparentOf", "KIN_232"},
+			{"KIN_053", "isPaternalGrandparentOf", "KIN_233"},
+		};
+		OWLObjectProperty biologicalRoot = getNamedObjectProperty("KIN_002");
+		OWLObjectProperty socialLegalRoot = getNamedObjectProperty("KIN_019");
+		Set<OWLObjectProperty> active = new HashSet<>(getActiveObjectProperties());
+
+		OWLReasoner hermit = createHermitReasoner();
+		try {
+			for (String[] row : restored) {
+				OWLObjectProperty biological = getNamedObjectProperty(row[0]);
+				OWLObjectProperty socialLegal = getNamedObjectProperty(row[2]);
+				assertTrue(active.contains(biological), row[0] + " is not an active term");
+				assertTrue(active.contains(socialLegal), row[2] + " is not an active term");
+
+				assertTrue(hermit.isEntailed(dataFactory.getOWLSubObjectPropertyOfAxiom(biological, biologicalRoot)),
+					row[0] + " is not under KIN_002");
+				assertFalse(hermit.isEntailed(dataFactory.getOWLSubObjectPropertyOfAxiom(biological, socialLegalRoot)),
+					row[0] + " is under KIN_019");
+				assertTrue(hermit.isEntailed(dataFactory.getOWLSubObjectPropertyOfAxiom(socialLegal, socialLegalRoot)),
+					row[2] + " is not under KIN_019");
+				assertFalse(hermit.isEntailed(dataFactory.getOWLSubObjectPropertyOfAxiom(socialLegal, biologicalRoot)),
+					row[2] + " is under KIN_002");
+
+				Set<String> altLabels = fhOntology.annotationAssertionAxioms(biological.getIRI())
+					.filter(a -> a.getProperty().getIRI().toString()
+						.equals("http://www.w3.org/2004/02/skos/core#altLabel"))
+					.map(a -> a.getValue().asLiteral().get().getLiteral())
+					.collect(Collectors.toSet());
+				assertTrue(altLabels.contains(row[1]), row[0] + " does not keep its pre-v1 label " + row[1]);
+			}
+		} finally {
+			hermit.dispose();
+			reasoner.dispose();
+		}
+
+		for (String id : Arrays.asList("KIN_200", "KIN_201", "KIN_204", "KIN_205", "KIN_206", "KIN_207", "KIN_208",
+			"KIN_209", "KIN_210")) {
+			assertFalse(fhOntology.containsEntityInSignature(IRI.create(FH_IRI + id)),
+				id + " is a withdrawn draft identifier and must not be used");
 		}
 	}
 
@@ -539,8 +599,8 @@ class OntologyTest extends AbstractOntologyTest {
 
 		assertEquals(new TreeSet<>(Arrays.asList("KIN_005", "KIN_029")), biological);
 		assertEquals(new TreeSet<>(Arrays.asList(
-			"KIN_013", "KIN_014", "KIN_015", "KIN_016", "KIN_017", "KIN_018", "KIN_019", "KIN_020", "KIN_021",
-			"KIN_022", "KIN_023", "KIN_024", "KIN_025", "KIN_026", "KIN_050", "KIN_052", "KIN_053", "KIN_056",
+			"KIN_226", "KIN_227", "KIN_228", "KIN_229", "KIN_230", "KIN_231", "KIN_019", "KIN_020", "KIN_021",
+			"KIN_022", "KIN_023", "KIN_024", "KIN_025", "KIN_026", "KIN_050", "KIN_232", "KIN_233", "KIN_056",
 			"KIN_057", "KIN_213", "KIN_214", "KIN_216", "KIN_217", "KIN_218", "KIN_219", "KIN_220", "KIN_221",
 			"KIN_222", "KIN_223")),
 			socialLegal);

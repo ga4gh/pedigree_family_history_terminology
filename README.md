@@ -10,7 +10,7 @@ The latest version of the ontology can always be found at: [http://purl.org/ga4g
 
 KIN has one version string, a release date in `YYYY-MM-DD` form. It is the value of `owl:versionInfo` in the ontology header and the date segment of the version IRI (`http://purl.org/ga4gh/rel/releases/<version>/kin.owl`). Data that cite KIN terms, such as a GA4GH Pedigree, record this string as the version of the code system. A test checks that the two places agree.
 
-Identifiers are never reused or renumbered. [docs/migration-to-v1.md](docs/migration-to-v1.md) lists every identifier whose label, meaning, position or status changed in v1.
+Identifiers are never reused or renumbered. [docs/migration-to-v1.md](docs/migration-to-v1.md) lists every identifier whose label, position or status changed in v1. No released identifier changes meaning.
 
 ## What is KIN?
 

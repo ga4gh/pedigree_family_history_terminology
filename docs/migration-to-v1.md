@@ -1,25 +1,30 @@
 # Migrating to KIN v1
 
-This page lists every KIN identifier whose label, meaning, position or status differs between the pre-v1 ontology (version `2021-08-05`, the `main` branch before v1) and KIN v1. Use it to convert data that cite pre-v1 terms.
+This page lists every KIN identifier whose label, position or status differs between the pre-v1 ontology (version `2021-08-05`, the `main` branch before v1) and KIN v1. Use it to convert data that cite pre-v1 terms.
 
 Identifiers are written `KIN_nnn` as in the ontology. In data they are usually written as CURIEs, `KIN:nnn`.
 
-## 1. Identifiers that kept their number and changed meaning
+**No identifier released before v1 changes meaning in v1.** An identifier that was a biological term in `2021-08-05` is still a biological term, and the same holds for social/legal terms. Earlier drafts of v1 did reuse eight identifiers for social/legal terms. That change was never released and has been undone: see section 5 if you wrote data against a draft.
 
-These eight identifiers were biological terms before v1. In v1 they are social/legal terms, and a new identifier carries the biological meaning. The old label is kept as a `skos:altLabel`.
+## 1. Relabelled, same meaning
 
-**Data that used one of these identifiers for a biological relationship must be converted to the identifier in the last column.** Left unconverted, a biological relationship reads as a social/legal one.
+| Identifier | Label before v1 | Label in v1 |
+| --- | --- | --- |
+| `KIN_008` | isFullsiblingOf | isFullSiblingOf |
+| `KIN_013` | isParentalSiblingOf | isBiologicalParentalSiblingOf |
+| `KIN_014` | isCousinOf | isBiologicalCousinOf |
+| `KIN_015` | isMaternalCousinOf | isBiologicalMaternalCousinOf |
+| `KIN_016` | isPaternalCousinOf | isBiologicalPaternalCousinOf |
+| `KIN_017` | isGrandparentOf | isBiologicalGrandparentOf |
+| `KIN_018` | isGreatGrandparentOf | isBiologicalGreatGrandparentOf |
+| `KIN_036` | isGrandchildOf | isBiologicalGrandchildOf |
+| `KIN_047` | isGreatGrandchildOf | isBiologicalGreatGrandchildOf |
+| `KIN_052` | isMaternalGrandparentOf | isBiologicalMaternalGrandparentOf |
+| `KIN_053` | isPaternalGrandparentOf | isBiologicalPaternalGrandparentOf |
 
-| Identifier | Label before v1 (biological) | Label in v1 (social/legal) | Biological meaning is now |
-| --- | --- | --- | --- |
-| `KIN_013` | isParentalSiblingOf | isSocialLegalParentalSiblingOf | `KIN_201` isBiologicalParentalSiblingOf |
-| `KIN_014` | isCousinOf | isSocialLegalCousinOf | `KIN_204` isBiologicalCousinOf |
-| `KIN_015` | isMaternalCousinOf | isSocialLegalMaternalCousinOf | `KIN_205` isBiologicalMaternalCousinOf |
-| `KIN_016` | isPaternalCousinOf | isSocialLegalPaternalCousinOf | `KIN_206` isBiologicalPaternalCousinOf |
-| `KIN_017` | isGrandparentOf | isSocialLegalGrandparentOf | `KIN_207` isBiologicalGrandparentOf |
-| `KIN_018` | isGreatGrandparentOf | isSocialLegalGreatGrandparentOf | `KIN_210` isBiologicalGreatGrandparentOf |
-| `KIN_052` | isMaternalGrandparentOf | isSocialLegalMaternalGrandparentOf | `KIN_208` isBiologicalMaternalGrandparentOf |
-| `KIN_053` | isPaternalGrandparentOf | isSocialLegalPaternalGrandparentOf | `KIN_209` isBiologicalPaternalGrandparentOf |
+Apart from the spelling fix to `KIN_008`, each of these was under `KIN_002` (isBiologicalRelativeOf) before v1 and still is. The label now says "Biological" because v1 adds a social/legal counterpart for each, under a new identifier (section 4). The old label is kept as a `skos:altLabel`. Data that cite these identifiers need no conversion.
+
+`KIN_036` and `KIN_047` are still the inverses of `KIN_017` and `KIN_018`.
 
 ## 2. Deprecated identifiers
 
@@ -40,22 +45,12 @@ Deprecated identifiers stay in the ontology and are never reused. Each is marked
 | `KIN_006` | isSurrogateOvumDonorOf | `KIN_027` isBiologicalMotherOf and `KIN_222` isGameteDonorOf, together | Proposed, under review |
 | `KIN_038` | isOvumDonorOf | `KIN_224` isEggParentOf and `KIN_222` isGameteDonorOf, together | Proposed, under review |
 
-## 3. Relabelled, same meaning
-
-| Identifier | Label before v1 | Label in v1 |
-| --- | --- | --- |
-| `KIN_008` | isFullsiblingOf | isFullSiblingOf |
-| `KIN_036` | isGrandchildOf | isBiologicalGrandchildOf |
-| `KIN_047` | isGreatGrandchildOf | isBiologicalGreatGrandchildOf |
-
-`KIN_036` and `KIN_047` were the inverses of `KIN_017` and `KIN_018`. They are now the inverses of `KIN_207` and `KIN_210`. The social/legal grandchild and great-grandchild terms are `KIN_217` and `KIN_218`.
-
-## 4. Same identifier and label, different position or axioms
+## 3. Same identifier, different position or axioms
 
 | Identifier | Label | Change |
 | --- | --- | --- |
 | `KIN_001` | isRelativeOf | No longer transitive |
-| `KIN_003` | isBiologicalParentOf | Defined as having provided the egg or the sperm from which the other person was conceived. `KIN_224` isEggParentOf and `KIN_225` isSpermParentOf are under it; the donor terms `KIN_004` and `KIN_038` no longer are. Earlier drafts of v1 deprecated `KIN_003` and introduced `KIN_200` with the same label. `KIN_200` was never released: it is withdrawn, and the identifier will not be used again. Data written against a v1 draft replace `KIN_200` with `KIN_003` |
+| `KIN_003` | isBiologicalParentOf | Defined as having provided the egg or the sperm from which the other person was conceived. `KIN_224` isEggParentOf and `KIN_225` isSpermParentOf are under it; the donor terms `KIN_004` and `KIN_038` no longer are. Earlier drafts of v1 deprecated `KIN_003` and introduced `KIN_200` in its place; `KIN_200` is withdrawn (section 5) |
 | `KIN_004` | isSpermDonorOf | Was under `KIN_003` (biological parent); now directly under `KIN_002`. A donor is no longer inferred to be a biological parent. The restriction of the subject to `Man` is removed |
 | `KIN_005` | isGestationalCarrierOf | Was directly under `KIN_001`; now under `KIN_002`. Its inverse `KIN_039` is deprecated. The definition now covers any carrier who did not provide the egg, whether or not the pregnancy was carried on behalf of another |
 | `KIN_006` | isSurrogateOvumDonorOf | Was under `KIN_005` and `KIN_038`; now directly under `KIN_002` |
@@ -63,7 +58,7 @@ Deprecated identifiers stay in the ontology and are never reused. Each is marked
 | `KIN_009` | isMultipleBirthSiblingOf | Was under `KIN_008` (full sibling); now under `KIN_002`. No longer transitive. Says nothing about genetic parentage |
 | `KIN_010` | isMonozygoticMultipleBirthSiblingOf | Now under both `KIN_008` and `KIN_009`. No longer transitive |
 | `KIN_011` | isPolyzygoticMultipleBirthSiblingOf | Redefined as "developed from different zygotes". No longer transitive |
-| `KIN_015`, `KIN_016` | Maternal and paternal cousin terms | No longer symmetric (and see section 1) |
+| `KIN_015`, `KIN_016` | isBiologicalMaternalCousinOf, isBiologicalPaternalCousinOf | No longer symmetric: A's maternal cousin can be B's paternal cousin |
 | `KIN_024` | isSiblingFigureOf | Now symmetric |
 | `KIN_027` | isBiologicalMotherOf | Was under `KIN_003`; now under `KIN_224` isEggParentOf. The restriction of the subject to `Woman` is removed |
 | `KIN_028` | isBiologicalFatherOf | Was under `KIN_003`; now under `KIN_225` isSpermParentOf. The restriction of the subject to `Man` is removed |
@@ -74,20 +69,12 @@ Deprecated identifiers stay in the ontology and are never reused. Each is marked
 
 The classes `KIN_993` (Woman) and `KIN_994` (Man) are no longer defined through `KIN_031` (hasSex). Every sex-based domain or range restriction is removed; besides the terms above, that affects `KIN_005` and `KIN_006`.
 
-## 5. New identifiers
+## 4. New identifiers
 
 | Identifier | Label | Branch |
 | --- | --- | --- |
-| `KIN_201` | isBiologicalParentalSiblingOf | Biological |
 | `KIN_202` | isBiologicalMaternalParentalSiblingOf | Biological |
 | `KIN_203` | isBiologicalPaternalParentalSiblingOf | Biological |
-| `KIN_204` | isBiologicalCousinOf | Biological |
-| `KIN_205` | isBiologicalMaternalCousinOf | Biological |
-| `KIN_206` | isBiologicalPaternalCousinOf | Biological |
-| `KIN_207` | isBiologicalGrandparentOf | Biological |
-| `KIN_208` | isBiologicalMaternalGrandparentOf | Biological |
-| `KIN_209` | isBiologicalPaternalGrandparentOf | Biological |
-| `KIN_210` | isBiologicalGreatGrandparentOf | Biological |
 | `KIN_211` | isBiologicalMaternalGreatGrandparentOf | Biological |
 | `KIN_212` | isBiologicalPaternalGreatGrandparentOf | Biological |
 | `KIN_213` | isSocialLegalMaternalParentalSiblingOf | Social/legal |
@@ -103,3 +90,46 @@ The classes `KIN_993` (Woman) and `KIN_994` (Man) are no longer defined through 
 | `KIN_223` | isDonorConceivedChildOf (proposed, under review) | Social/legal |
 | `KIN_224` | isEggParentOf | Biological |
 | `KIN_225` | isSpermParentOf | Biological |
+| `KIN_226` | isSocialLegalParentalSiblingOf | Social/legal |
+| `KIN_227` | isSocialLegalCousinOf | Social/legal |
+| `KIN_228` | isSocialLegalMaternalCousinOf | Social/legal |
+| `KIN_229` | isSocialLegalPaternalCousinOf | Social/legal |
+| `KIN_230` | isSocialLegalGrandparentOf | Social/legal |
+| `KIN_231` | isSocialLegalGreatGrandparentOf | Social/legal |
+| `KIN_232` | isSocialLegalMaternalGrandparentOf | Social/legal |
+| `KIN_233` | isSocialLegalPaternalGrandparentOf | Social/legal |
+
+## 5. If you used a draft of v1
+
+This section matters only for data written against a draft of KIN v1, that is a version string of `v1` or `2026-12-14`. Data that cite the `2021-08-05` ontology are not affected.
+
+Drafts of v1 moved eight released identifiers to the social/legal branch and gave their biological meaning to new identifiers. Reviewers pointed out that existing data would then change meaning without any visible change. The released identifiers are back to their biological meaning, the draft identifiers are withdrawn, and the social/legal terms have new identifiers. `KIN_003` was restored the same way earlier.
+
+**Withdrawn draft identifiers.** These were never released. They are not in the ontology and will not be used again.
+
+| Withdrawn draft identifier | Label | Use instead |
+| --- | --- | --- |
+| `KIN_200` | isBiologicalParentOf | `KIN_003` |
+| `KIN_201` | isBiologicalParentalSiblingOf | `KIN_013` |
+| `KIN_204` | isBiologicalCousinOf | `KIN_014` |
+| `KIN_205` | isBiologicalMaternalCousinOf | `KIN_015` |
+| `KIN_206` | isBiologicalPaternalCousinOf | `KIN_016` |
+| `KIN_207` | isBiologicalGrandparentOf | `KIN_017` |
+| `KIN_208` | isBiologicalMaternalGrandparentOf | `KIN_052` |
+| `KIN_209` | isBiologicalPaternalGrandparentOf | `KIN_053` |
+| `KIN_210` | isBiologicalGreatGrandparentOf | `KIN_018` |
+
+**Identifiers that a draft used for a social/legal term.** In draft data only, replace each identifier in the first column with the one in the last.
+
+| Identifier | Draft label (social/legal) | Use instead |
+| --- | --- | --- |
+| `KIN_013` | isSocialLegalParentalSiblingOf | `KIN_226` |
+| `KIN_014` | isSocialLegalCousinOf | `KIN_227` |
+| `KIN_015` | isSocialLegalMaternalCousinOf | `KIN_228` |
+| `KIN_016` | isSocialLegalPaternalCousinOf | `KIN_229` |
+| `KIN_017` | isSocialLegalGrandparentOf | `KIN_230` |
+| `KIN_018` | isSocialLegalGreatGrandparentOf | `KIN_231` |
+| `KIN_052` | isSocialLegalMaternalGrandparentOf | `KIN_232` |
+| `KIN_053` | isSocialLegalPaternalGrandparentOf | `KIN_233` |
+
+Convert the second table before the first, or in one pass, so that a converted identifier is not converted twice.

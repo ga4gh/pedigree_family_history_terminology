@@ -12,8 +12,8 @@ KIN:054,isMaternalHalfSiblingOf,skos:broadMatch,HSIB,half-sibling
 KIN:055,isPaternalHalfSiblingOf,skos:broadMatch,HSIB,half-sibling
 KIN:056,isMaternalStepSiblingOf,skos:broadMatch,STPSIB,step sibling
 KIN:057,isPaternalStepSiblingOf,skos:broadMatch,STPSIB,step sibling
-KIN:201,isBiologicalParentalSiblingOf,skos:narrowMatch,AUNT,aunt
-KIN:201,isBiologicalParentalSiblingOf,skos:narrowMatch,UNCLE,uncle
+KIN:013,isBiologicalParentalSiblingOf,skos:narrowMatch,AUNT,aunt
+KIN:013,isBiologicalParentalSiblingOf,skos:narrowMatch,UNCLE,uncle
 KIN:202,isBiologicalMaternalParentalSiblingOf,skos:narrowMatch,MAUNT,maternal aunt
 KIN:202,isBiologicalMaternalParentalSiblingOf,skos:narrowMatch,MUNCLE,maternal uncle
 KIN:203,isBiologicalPaternalParentalSiblingOf,skos:narrowMatch,PAUNT,paternal aunt
@@ -21,8 +21,8 @@ KIN:203,isBiologicalPaternalParentalSiblingOf,skos:narrowMatch,PUNCLE,paternal u
 KIN:215,isBiologicalNiblingOf,skos:narrowMatch,NEPHEW,nephew
 KIN:215,isBiologicalNiblingOf,skos:narrowMatch,NIECE,niece
 KIN:215,isBiologicalNiblingOf,skos:broadMatch,NIENEPH,niece/nephew
-KIN:013,isSocialLegalParentalSiblingOf,skos:narrowMatch,AUNT,aunt
-KIN:013,isSocialLegalParentalSiblingOf,skos:narrowMatch,UNCLE,uncle
+KIN:226,isSocialLegalParentalSiblingOf,skos:narrowMatch,AUNT,aunt
+KIN:226,isSocialLegalParentalSiblingOf,skos:narrowMatch,UNCLE,uncle
 KIN:213,isSocialLegalMaternalParentalSiblingOf,skos:narrowMatch,MAUNT,maternal aunt
 KIN:213,isSocialLegalMaternalParentalSiblingOf,skos:narrowMatch,MUNCLE,maternal uncle
 KIN:214,isSocialLegalPaternalParentalSiblingOf,skos:narrowMatch,PAUNT,paternal aunt
@@ -30,30 +30,30 @@ KIN:214,isSocialLegalPaternalParentalSiblingOf,skos:narrowMatch,PUNCLE,paternal 
 KIN:216,isSocialLegalNiblingOf,skos:narrowMatch,NEPHEW,nephew
 KIN:216,isSocialLegalNiblingOf,skos:narrowMatch,NIECE,niece
 KIN:216,isSocialLegalNiblingOf,skos:closeMatch,NIENEPH,niece/nephew
-KIN:204,isBiologicalCousinOf,skos:exactMatch,COUSN,cousin
-KIN:205,isBiologicalMaternalCousinOf,skos:exactMatch,MCOUSN,maternal cousin
-KIN:206,isBiologicalPaternalCousinOf,skos:exactMatch,PCOUSN,paternal cousin
-KIN:014,isSocialLegalCousinOf,skos:broadMatch,COUSN,cousin
-KIN:015,isSocialLegalMaternalCousinOf,skos:broadMatch,MCOUSN,maternal cousin
-KIN:016,isSocialLegalPaternalCousinOf,skos:broadMatch,PCOUSN,paternal cousin
-KIN:207,isBiologicalGrandparentOf,skos:closeMatch,GRPRN,grandparent
-KIN:210,isBiologicalGreatGrandparentOf,skos:closeMatch,GGRPRN,great grandparent
+KIN:014,isBiologicalCousinOf,skos:exactMatch,COUSN,cousin
+KIN:015,isBiologicalMaternalCousinOf,skos:exactMatch,MCOUSN,maternal cousin
+KIN:016,isBiologicalPaternalCousinOf,skos:exactMatch,PCOUSN,paternal cousin
+KIN:227,isSocialLegalCousinOf,skos:broadMatch,COUSN,cousin
+KIN:228,isSocialLegalMaternalCousinOf,skos:broadMatch,MCOUSN,maternal cousin
+KIN:229,isSocialLegalPaternalCousinOf,skos:broadMatch,PCOUSN,paternal cousin
+KIN:017,isBiologicalGrandparentOf,skos:closeMatch,GRPRN,grandparent
+KIN:018,isBiologicalGreatGrandparentOf,skos:closeMatch,GGRPRN,great grandparent
 KIN:211,isBiologicalMaternalGreatGrandparentOf,skos:closeMatch,MGGRPRN,maternal great-grandparent
 KIN:211,isBiologicalMaternalGreatGrandparentOf,skos:narrowMatch,MGGRFTH,maternal great-grandfather
 KIN:211,isBiologicalMaternalGreatGrandparentOf,skos:narrowMatch,MGGRMTH,maternal great-grandmother
 KIN:212,isBiologicalPaternalGreatGrandparentOf,skos:closeMatch,PGGRPRN,paternal great-grandparent
 KIN:212,isBiologicalPaternalGreatGrandparentOf,skos:narrowMatch,PGGRFTH,paternal great-grandfather
 KIN:212,isBiologicalPaternalGreatGrandparentOf,skos:narrowMatch,PGGRMTH,paternal great-grandmother
-KIN:208,isBiologicalMaternalGrandparentOf,skos:exactMatch,MGRPRN,maternal grandparent
-KIN:208,isBiologicalMaternalGrandparentOf,skos:narrowMatch,MGRFTH,maternal grandfather
-KIN:208,isBiologicalMaternalGrandparentOf,skos:narrowMatch,MGRMTH,maternal grandmother
-KIN:209,isBiologicalPaternalGrandparentOf,skos:exactMatch,PGRPRN,paternal grandparent
-KIN:209,isBiologicalPaternalGrandparentOf,skos:narrowMatch,PGRFTH,paternal grandfather
-KIN:209,isBiologicalPaternalGrandparentOf,skos:narrowMatch,PGRMTH,paternal grandmother
-KIN:017,isSocialLegalGrandparentOf,skos:closeMatch,GRPRN,grandparent
-KIN:018,isSocialLegalGreatGrandparentOf,skos:closeMatch,GGRPRN,great grandparent
-KIN:052,isSocialLegalMaternalGrandparentOf,skos:closeMatch,MGRPRN,maternal grandparent
-KIN:053,isSocialLegalPaternalGrandparentOf,skos:closeMatch,PGRPRN,paternal grandparent
+KIN:052,isBiologicalMaternalGrandparentOf,skos:exactMatch,MGRPRN,maternal grandparent
+KIN:052,isBiologicalMaternalGrandparentOf,skos:narrowMatch,MGRFTH,maternal grandfather
+KIN:052,isBiologicalMaternalGrandparentOf,skos:narrowMatch,MGRMTH,maternal grandmother
+KIN:053,isBiologicalPaternalGrandparentOf,skos:exactMatch,PGRPRN,paternal grandparent
+KIN:053,isBiologicalPaternalGrandparentOf,skos:narrowMatch,PGRFTH,paternal grandfather
+KIN:053,isBiologicalPaternalGrandparentOf,skos:narrowMatch,PGRMTH,paternal grandmother
+KIN:230,isSocialLegalGrandparentOf,skos:closeMatch,GRPRN,grandparent
+KIN:231,isSocialLegalGreatGrandparentOf,skos:closeMatch,GGRPRN,great grandparent
+KIN:232,isSocialLegalMaternalGrandparentOf,skos:closeMatch,MGRPRN,maternal grandparent
+KIN:233,isSocialLegalPaternalGrandparentOf,skos:closeMatch,PGRPRN,paternal grandparent
 KIN:036,isBiologicalGrandchildOf,skos:exactMatch,GRNDCHILD,grandchild
 KIN:217,isSocialLegalGrandchildOf,skos:closeMatch,GRNDCHILD,grandchild
 KIN:047,isBiologicalGreatGrandchildOf,skos:broadMatch,GRNDCHILD,grandchild
@@ -99,22 +99,22 @@ KIN:021,isFosterParentOf,skos:narrowMatch,MTHFOST,foster mother
 KIN:009,isMultipleBirthSiblingOf,skos:narrowMatch,FTWINBRO,fraternal twin brother
 KIN:009,isMultipleBirthSiblingOf,skos:narrowMatch,FTWINSIS,fraternal twin sister
 KIN:036,isBiologicalGrandchildOf,skos:narrowMatch,GRNDDAU,granddaughter
-KIN:207,isBiologicalGrandparentOf,skos:narrowMatch,GRFTH,grandfather
-KIN:207,isBiologicalGrandparentOf,skos:narrowMatch,GRMTH,grandmother
+KIN:017,isBiologicalGrandparentOf,skos:narrowMatch,GRFTH,grandfather
+KIN:017,isBiologicalGrandparentOf,skos:narrowMatch,GRMTH,grandmother
 KIN:036,isBiologicalGrandchildOf,skos:narrowMatch,GRNDSON,grandson
-KIN:210,isBiologicalGreatGrandparentOf,skos:narrowMatch,GGRFTH,great grandfather
-KIN:210,isBiologicalGreatGrandparentOf,skos:narrowMatch,GGRMTH,great grandmother
+KIN:018,isBiologicalGreatGrandparentOf,skos:narrowMatch,GGRFTH,great grandfather
+KIN:018,isBiologicalGreatGrandparentOf,skos:narrowMatch,GGRMTH,great grandmother
 KIN:012,isHalfSiblingOf,skos:narrowMatch,HBRO,half-brother
 KIN:012,isHalfSiblingOf,skos:narrowMatch,HSIS,half-sister
 KIN:026,isPartnerOf,skos:narrowMatch,HUSB,husband
 KIN:009,isMultipleBirthSiblingOf,skos:narrowMatch,ITWINBRO,identical twin brother
 KIN:009,isMultipleBirthSiblingOf,skos:narrowMatch,ITWINSIS,identical twin sister
 KIN:019,isSocialLegalRelativeOf,skos:narrowMatch,INLAW,inlaw
-KIN:017,isSocialLegalGrandparentOf,skos:narrowMatch,MGRFTH,maternal grandfather
-KIN:017,isSocialLegalGrandparentOf,skos:narrowMatch,MGRMTH,maternal grandmother
-KIN:018,isSocialLegalGreatGrandparentOf,skos:narrowMatch,MGGRFTH,maternal great-grandfather
-KIN:018,isSocialLegalGreatGrandparentOf,skos:narrowMatch,MGGRMTH,maternal great-grandmother
-KIN:018,isSocialLegalGreatGrandparentOf,skos:narrowMatch,MGGRPRN,maternal great-grandparent
+KIN:230,isSocialLegalGrandparentOf,skos:narrowMatch,MGRFTH,maternal grandfather
+KIN:230,isSocialLegalGrandparentOf,skos:narrowMatch,MGRMTH,maternal grandmother
+KIN:231,isSocialLegalGreatGrandparentOf,skos:narrowMatch,MGGRFTH,maternal great-grandfather
+KIN:231,isSocialLegalGreatGrandparentOf,skos:narrowMatch,MGGRMTH,maternal great-grandmother
+KIN:231,isSocialLegalGreatGrandparentOf,skos:narrowMatch,MGGRPRN,maternal great-grandparent
 KIN:001,isRelativeOf,skos:narrowMatch,MTH,mother
 KIN:019,isSocialLegalRelativeOf,skos:narrowMatch,MTHINLAW,mother-in-law
 KIN:019,isSocialLegalRelativeOf,skos:narrowMatch,MTHINLOAW,mother-in-law
@@ -127,11 +127,11 @@ KIN:007,isBiologicalSiblingOf,skos:narrowMatch,NSIS,natural sister
 KIN:032,isBiologicalChildOf,skos:narrowMatch,SON,natural son
 KIN:050,isSeparatedPartnerOf,skos:closeMatch,FMRSPS,former spouse
 KIN:019,isSocialLegalRelativeOf,skos:narrowMatch,PRNINLAW,parent in-law
-KIN:017,isSocialLegalGrandparentOf,skos:narrowMatch,PGRFTH,paternal grandfather
-KIN:017,isSocialLegalGrandparentOf,skos:narrowMatch,PGRMTH,paternal grandmother
-KIN:018,isSocialLegalGreatGrandparentOf,skos:narrowMatch,PGGRFTH,paternal great-grandfather
-KIN:018,isSocialLegalGreatGrandparentOf,skos:narrowMatch,PGGRMTH,paternal great-grandmother
-KIN:018,isSocialLegalGreatGrandparentOf,skos:narrowMatch,PGGRPRN,paternal great-grandparent
+KIN:230,isSocialLegalGrandparentOf,skos:narrowMatch,PGRFTH,paternal grandfather
+KIN:230,isSocialLegalGrandparentOf,skos:narrowMatch,PGRMTH,paternal grandmother
+KIN:231,isSocialLegalGreatGrandparentOf,skos:narrowMatch,PGGRFTH,paternal great-grandfather
+KIN:231,isSocialLegalGreatGrandparentOf,skos:narrowMatch,PGGRMTH,paternal great-grandmother
+KIN:231,isSocialLegalGreatGrandparentOf,skos:narrowMatch,PGGRPRN,paternal great-grandparent
 KIN:019,isSocialLegalRelativeOf,skos:narrowMatch,SIBINLAW,sibling in-law
 KIN:024,isSiblingFigureOf,skos:narrowMatch,SIS,sister
 KIN:019,isSocialLegalRelativeOf,skos:narrowMatch,SISINLAW,sister-in-law
