@@ -575,6 +575,54 @@ class OntologyTest extends AbstractOntologyTest {
 	}
 
 	/**
+	 * Genetic ancestry follows the egg and sperm parents, never the gestational carrier. The carrier here is a
+	 * different person from the egg parent.
+	 *
+	 * EggGrandparent -> biological parent -> EggParent
+	 * CarrierParent -> biological parent -> Carrier
+	 * EggParent -> egg parent -> Child
+	 * SpermParent -> sperm parent -> Child
+	 * Carrier -> gestational carrier -> Child
+	 */
+	@Test
+	public void testGeneticAncestryWithSeparateGestationalCarrier() {
+		Set<OWLAxiom> axioms = new HashSet<>();
+		OWLNamedIndividual[] p = addPeople(axioms, "EggGrandparent", "CarrierParent", "EggParent", "SpermParent",
+			"Carrier", "Child");
+		OWLNamedIndividual eggGrandparent = p[0], carrierParent = p[1], eggParent = p[2], spermParent = p[3],
+			carrier = p[4], child = p[5];
+
+		relate(axioms, "KIN_003", eggGrandparent, eggParent);
+		relate(axioms, "KIN_003", carrierParent, carrier);
+		relate(axioms, "KIN_224", eggParent, child);
+		relate(axioms, "KIN_225", spermParent, child);
+		// KIN_005 = isGestationalCarrierOf
+		relate(axioms, "KIN_005", carrier, child);
+		manager.addAxioms(fhOntology, axioms.stream());
+
+		OWLReasoner hermit = createHermitReasoner();
+		try {
+			assertTrue(hermit.isConsistent());
+			// The egg parent's parent is a biological grandparent, on the maternal (egg) line
+			// KIN_017 = isBiologicalGrandparentOf, KIN_052 = isBiologicalMaternalGrandparentOf
+			assertTrue(isEntailed(hermit, "KIN_017", eggGrandparent, child));
+			assertTrue(isEntailed(hermit, "KIN_052", eggGrandparent, child));
+			assertTrue(isEntailed(hermit, "KIN_036", child, eggGrandparent));
+			// The carrier is not a parent, and the carrier's parent is not a grandparent
+			assertFalse(isEntailed(hermit, "KIN_003", carrier, child));
+			assertFalse(isEntailed(hermit, "KIN_224", carrier, child));
+			assertFalse(isEntailed(hermit, "KIN_032", child, carrier));
+			assertFalse(isEntailed(hermit, "KIN_017", carrierParent, child));
+			assertFalse(isEntailed(hermit, "KIN_052", carrierParent, child));
+			// The egg parent is not inferred to have carried the pregnancy
+			assertFalse(isEntailed(hermit, "KIN_005", eggParent, child));
+		} finally {
+			hermit.dispose();
+			reasoner.dispose();
+		}
+	}
+
+	/**
 	 * Returns the identifiers of the terms tagged (oboInOwl:inSubset) with the given Pedigree subset.
 	 */
 	private Set<String> getSubsetMembers(String subsetId) {
